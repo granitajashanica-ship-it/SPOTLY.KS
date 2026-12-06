@@ -16,7 +16,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Inter', sans-serif;
+    font-family: Plus jakarta Sans,sans-serif;
 }
 
 body {
@@ -111,7 +111,7 @@ body {
     transform: translateY(-1px);
 }
 
-/* PILL NAVIGATION */
+
 .pill-nav {
     border-top: 1px solid var(--border-subtle);
     padding: 14px 0;
@@ -148,7 +148,7 @@ body {
     font-weight: 700;
 }
 
-/* HERO SECTION */
+
 .hero-card {
     background: linear-gradient(145deg, #131B28 0%, #0E141F 100%);
     border: 1px solid var(--border-subtle);
@@ -263,7 +263,7 @@ body {
     transform: translateY(-2px);
 }
 
-/* KARTAT E VENDEVE */
+
 .places-section {
     margin: 36px auto;
 }
@@ -316,7 +316,6 @@ body {
     transform: scale(1.06);
 }
 
-/* Gradient poshtë fotos që bashkohet me kartën */
 .card-image-wrap::after {
     content: "";
     position: absolute;
@@ -326,7 +325,7 @@ body {
     pointer-events: none;
 }
 
-/* Badge-t sipër */
+
 .top-badges {
     position: absolute;
     top: 14px;
@@ -416,7 +415,7 @@ body {
     font-weight: 700;
 }
 
-/* BODY */
+
 .spot-body {
     padding: 8px 24px 24px;
 }
@@ -430,7 +429,7 @@ body {
 }
 
 .spot-header h3 {
-    font-family: 'Outfit', sans-serif;
+    font-family: Plus jakarta Sans,sans-serif;
     font-size: 1.35rem;
     font-weight: 800;
 }
@@ -452,7 +451,7 @@ body {
     margin-bottom: 18px;
 }
 
-/* DISTANCA */
+
 .distance-box {
     background: #0A0F18;
     border: 1px solid var(--border-subtle);
@@ -493,7 +492,7 @@ body {
     color: var(--lime);
 }
 
-/* TAG-ET */
+
 .tags-row {
     display: flex;
     flex-wrap: wrap;
@@ -513,7 +512,7 @@ body {
     font-weight: 600;
 }
 
-/* BUTONAT */
+
 .card-actions {
     display: grid;
     grid-template-columns: 1fr 1.25fr;
@@ -559,7 +558,7 @@ body {
     transform: translateY(-2px);
 }
 
-/* MOBILE */
+
 @media (max-width: 480px) {
     .places-grid {
         grid-template-columns: 1fr;
