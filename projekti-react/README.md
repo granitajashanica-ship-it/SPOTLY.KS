@@ -1,0 +1,1 @@
+# Projekti React - SPOTLY.KS
