@@ -1,0 +1,62 @@
+export const spots = [
+  {
+    id: 1,
+    name: "Parku i Gërmisë",
+    city: "Prishtinë",
+    category: "Park & Natyrë",
+    price: "Hyrja: Falas",
+    rating: "4.5 (412)",
+    image: "/images/germia-1.jpg",
+    description: "Mushkëritë e gjelbra të Prishtinës — hapësirë ideale për ecje në natyrë, vrapim, piknik dhe ajër të pastër.",
+    distance: "3.5 km nga Sheshi Nënë Tereza",
+    car: "8 min me makinë",
+    walk: "40 min në këmbë",
+    tags: ["Natyrë", "Familjar", "Foto-Spot"],
+    mapsUrl: "https://maps.google.com/?q=Parku+i+Germise+Prishtine"
+  },
+  {
+    id: 2,
+    name: "Ysabel Society",
+    city: "Prishtinë",
+    category: "Kafe & Lounge",
+    price: "10 - 15 €",
+    rating: "4.9 (345)",
+    image: "/images/ysabel.jpg",
+    description: "Restorant dhe lounge modern në zemër të Pejtonit me kokteje artizanale, ushqim kreativ dhe atmosferë elegante.",
+    distance: "650 m nga Sheshi Nënë Tereza (Pejton)",
+    car: "3 min me makinë",
+    walk: "8 min në këmbë",
+    tags: ["Komod", "Terasa", "Foto-Spot"],
+    mapsUrl: "https://maps.google.com/?q=Ysabel+Society+Prishtine"
+  },
+  {
+    id: 3,
+    name: "Soma Book Station",
+    city: "Prishtinë",
+    category: "Kafe & Lounge",
+    price: "6 - 14 €",
+    rating: "4.6 (341)",
+    image: "/images/soma.jpg",
+    description: "Ikonë e jetës urbane në Prishtinë ku librat, muzika retro dhe makiatoja e përsosur bashkohen.",
+    distance: "400 m nga Sheshi Nënë Tereza",
+    car: "2 min me makinë",
+    walk: "5 min në këmbë",
+    tags: ["Komod", "Terasa", "Foto-Spot"],
+    mapsUrl: "https://maps.google.com/?q=Soma+Book+Station+Prishtine"
+  },
+  {
+    id: 4,
+    name: "Menam Restaurant",
+    city: "Lipjan",
+    category: "Restaurant & Lounge",
+    price: "5 - 14 €",
+    rating: "4.7 (215)",
+    image: "/images/menam.jpg",
+    description: "Restorant modern në Lipjan me ushqim të shijshëm tradicional dhe ndërkombëtar, shërbim të ngrohtë dhe ambient të rehatshëm.",
+    distance: "1.2 km nga Qendra e Lipjanit",
+    car: "3 min me makinë",
+    walk: "14 min në këmbë",
+    tags: ["Restorant", "Familjar", "Ambient i ngrohtë"],
+    mapsUrl: "https://maps.google.com/?q=Menam+Restaurant+Lipjan"
+  }
+];

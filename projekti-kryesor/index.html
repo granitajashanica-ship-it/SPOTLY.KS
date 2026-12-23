@@ -5,12 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SPOTLY — Ku po dalim sot në Kosovë?</title>
     <link rel="stylesheet" href="index.css">
+    <meta name="description" content="SPOTLY — Zbuloni kafenetë, restorantet, pamjet panoramike dhe perlat e fshehura në Kosovë me distancë reale dhe Google Maps.">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
+<body>
+
+    <div id="spotlyToast" class="spotly-toast"></div>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
-    
     const modal = document.createElement("div");
 
     modal.id = "spotDetailsModal";
@@ -34,7 +38,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     <div class="spot-modal-badges">
                         <span id="detailCity"></span>
                         <span id="detailCategory"></span>
-                        <span class="detail-photo-badge">📷 Foto-Spot</span>
+                        <span class="detail-photo-badge">Foto-Spot</span>
                     </div>
 
                     <h2 id="detailName"></h2>
@@ -46,29 +50,29 @@ document.addEventListener("DOMContentLoaded", function () {
                 <div class="spot-modal-distance">
 
                     <div class="detail-distance-item">
-                        <span>📍 LARGËSIA NGA QENDRA</span>
+                        <span>LARGËSIA NGA QENDRA</span>
                         <strong id="detailDistance"></strong>
                     </div>
 
                     <div class="detail-distance-item">
-                        <span>🚗 KOHA ME MAKINË</span>
+                        <span>KOHA ME MAKINË</span>
                         <strong id="detailCar"></strong>
                     </div>
 
                     <div class="detail-distance-item">
-                        <span>🚶 KOHA NË KËMBË</span>
+                        <span>KOHA NË KËMBË</span>
                         <strong id="detailWalk"></strong>
                     </div>
 
                 </div>
 
                 <div class="detail-section">
-                    <h3>🟢 PËRSHKRIMI I VENDIT</h3>
+                    <h3>PËRSHKRIMI I VENDIT</h3>
                     <p id="detailDescription"></p>
                 </div>
 
                 <div class="detail-section">
-                    <h3>🍽️ REKOMANDOHEN NGA VEÇORITË E VENDIT</h3>
+                    <h3>REKOMANDOHEN NGA VEÇORITË E VENDIT</h3>
                     <div id="detailTags" class="detail-tags"></div>
                 </div>
 
@@ -109,7 +113,6 @@ document.addEventListener("DOMContentLoaded", function () {
             || "Nuk është specifikuar";
     };
 
-   
     document.addEventListener("click", function (event) {
 
         const button = event.target.closest(".btn-card-dark");
@@ -135,13 +138,11 @@ document.addEventListener("DOMContentLoaded", function () {
         const price = getText(card, ".price-tag");
         const rating = getText(card, ".rating-pill");
 
-        // Fotografia
         const modalImage = document.getElementById("detailImage");
 
         modalImage.src = image ? image.src : "";
         modalImage.alt = image ? image.alt : name;
 
-        // Informacionet e vendit
         document.getElementById("detailCity").textContent = city;
         document.getElementById("detailCategory").textContent = category;
         document.getElementById("detailName").textContent = name;
@@ -155,7 +156,6 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("detailPrice").textContent = price;
         document.getElementById("detailRating").textContent = rating;
 
-       
         const tagsContainer = document.getElementById("detailTags");
 
         tagsContainer.innerHTML = "";
@@ -171,7 +171,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-       
         const mapsButton = document.getElementById("detailMaps");
 
         if (map && map.href) {
@@ -181,7 +180,6 @@ document.addEventListener("DOMContentLoaded", function () {
             mapsButton.style.display = "none";
         }
 
-       
         modal.classList.add("show");
 
         document.body.classList.add("modal-open");
@@ -190,7 +188,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-   
     function closeModal() {
 
         modal.classList.remove("show");
@@ -211,10 +208,82 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
+    const getSavedSpots = () => JSON.parse(localStorage.getItem("savedSpots")) || [];
+    const saveSpots = (spots) => localStorage.setItem("savedSpots", JSON.stringify(spots));
+
+    let toastTimer;
+    function showToast(message) {
+        const $toast = $("#spotlyToast");
+        $toast.text(message).stop(true, true).fadeIn(200);
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+            $toast.fadeOut(300);
+        }, 2500);
+    }
+
+    const now = new Date();
+    const hour = now.getHours();
+    let greeting = "Mirëmbrëma";
+    if (hour >= 5 && hour < 12) {
+        greeting = "Mirëmëngjes";
+    } else if (hour >= 12 && hour < 18) {
+        greeting = "Mirëdita";
+    }
+
+    const formattedDate = now.toLocaleDateString("sq-AL", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+
+    const heroBadge = document.querySelector(".hero-badge");
+    if (heroBadge) {
+        const info = document.createElement("p");
+        info.className = "dynamic-greeting";
+        info.textContent = `${greeting}! • ${formattedDate}`;
+        heroBadge.insertAdjacentElement("afterend", info);
+    }
+
+    document.querySelectorAll(".spot-card").forEach(function (card) {
+        const name = card.querySelector(".spot-header h3")?.textContent.trim();
+        const btn = card.querySelector(".btn-save");
+        if (!name || !btn) return;
+
+        if (getSavedSpots().some(spot => spot.id === name)) {
+            btn.classList.add("saved");
+        }
+
+        btn.addEventListener("click", function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            let saved = getSavedSpots();
+            const exists = saved.some(spot => spot.id === name);
+
+            if (exists) {
+                saved = saved.filter(spot => spot.id !== name);
+                btn.classList.remove("saved");
+                showToast(`${name} u hoq nga Të Ruajturat`);
+            } else {
+                saved.push({
+                    id: name,
+                    html: card.outerHTML
+                });
+                btn.classList.add("saved");
+                showToast(`${name} u ruajt te Të Ruajturat!`);
+            }
+
+            saveSpots(saved);
+        });
+    });
+
+    $(".spot-card").hide().each(function (index) {
+        $(this).delay(index * 60).fadeIn(350);
+    });
+
 });
 </script>
-
-<body>
 
     <header class="site-header">
         <div class="container top-bar">
