@@ -881,3 +881,34 @@ body.modal-open {
         transition: none;
     }
 }
+.btn-save.saved {
+    background: #84CC16;
+    color: #09090b;
+}
+
+.btn-save.saved svg {
+    fill: currentColor;
+}
+
+.spotly-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #18181b;
+    color: #fff;
+    border: 1px solid #84CC16;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    z-index: 9999;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    display: none;
+}
+
+.dynamic-greeting {
+    display: inline-block;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #a1a1aa;
+}
