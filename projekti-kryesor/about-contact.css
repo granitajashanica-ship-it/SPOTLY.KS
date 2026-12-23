@@ -56,7 +56,6 @@
   font-size: 0.96rem;
 }
 
-/* Misioni */
 .mission-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -91,7 +90,6 @@
   font-size: 0.93rem;
 }
 
-/* Ekipi */
 .team-section {
   background: rgba(16, 23, 35, 0.45);
   border-top: 1px solid var(--border-subtle);
@@ -149,7 +147,6 @@
   color: var(--text-muted);
 }
 
-/* FAQ Accordion */
 .faq-list {
   max-width: 780px;
   margin: 24px auto 0;
@@ -209,7 +206,6 @@
   font-size: 0.94rem;
 }
 
-/* Formularët */
 .forms-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -351,7 +347,6 @@
   margin-top: 40px;
 }
 
-/* Responsiviteti */
 @media (max-width: 1024px) {
   .team-grid {
     grid-template-columns: repeat(3, 1fr);
