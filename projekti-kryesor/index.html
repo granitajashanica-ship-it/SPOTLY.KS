@@ -6,6 +6,214 @@
     <title>SPOTLY — Ku po dalim sot në Kosovë?</title>
     <link rel="stylesheet" href="index.css">
 </head>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    
+    const modal = document.createElement("div");
+
+    modal.id = "spotDetailsModal";
+    modal.className = "spot-details-modal";
+
+    modal.innerHTML = `
+        <div class="spot-modal-overlay"></div>
+
+        <div class="spot-modal-window">
+
+            <button class="spot-modal-close" type="button">
+                <span>✕</span> Mbyll
+            </button>
+
+            <div class="spot-modal-cover">
+                <img id="detailImage" src="" alt="">
+
+                <div class="spot-modal-cover-gradient"></div>
+
+                <div class="spot-modal-cover-info">
+                    <div class="spot-modal-badges">
+                        <span id="detailCity"></span>
+                        <span id="detailCategory"></span>
+                        <span class="detail-photo-badge">📷 Foto-Spot</span>
+                    </div>
+
+                    <h2 id="detailName"></h2>
+                </div>
+            </div>
+
+            <div class="spot-modal-content">
+
+                <div class="spot-modal-distance">
+
+                    <div class="detail-distance-item">
+                        <span>📍 LARGËSIA NGA QENDRA</span>
+                        <strong id="detailDistance"></strong>
+                    </div>
+
+                    <div class="detail-distance-item">
+                        <span>🚗 KOHA ME MAKINË</span>
+                        <strong id="detailCar"></strong>
+                    </div>
+
+                    <div class="detail-distance-item">
+                        <span>🚶 KOHA NË KËMBË</span>
+                        <strong id="detailWalk"></strong>
+                    </div>
+
+                </div>
+
+                <div class="detail-section">
+                    <h3>🟢 PËRSHKRIMI I VENDIT</h3>
+                    <p id="detailDescription"></p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>🍽️ REKOMANDOHEN NGA VEÇORITË E VENDIT</h3>
+                    <div id="detailTags" class="detail-tags"></div>
+                </div>
+
+                <div class="detail-summary">
+
+                    <div>
+                        <span>ÇMIMI MESATAR PËR PERSON</span>
+                        <strong id="detailPrice"></strong>
+                    </div>
+
+                    <div>
+                        <span>VLERËSIMI I VIZITORËVE</span>
+                        <strong id="detailRating"></strong>
+                    </div>
+
+                </div>
+
+                <div class="detail-modal-actions">
+
+                    <a id="detailMaps"
+                       href="#"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        ↗ Hape në Google Maps
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+
+    const getText = (element, selector) => {
+        return element.querySelector(selector)?.textContent.trim()
+            || "Nuk është specifikuar";
+    };
+
+   
+    document.addEventListener("click", function (event) {
+
+        const button = event.target.closest(".btn-card-dark");
+
+        if (!button) return;
+
+        const card = button.closest(".spot-card");
+
+        if (!card) return;
+
+        event.preventDefault();
+
+        const image = card.querySelector(".card-image-wrap img");
+        const map = card.querySelector(".btn-card-lime");
+
+        const city = getText(card, ".top-badges .badge-dark:not(.badge-cat)");
+        const category = getText(card, ".badge-cat");
+        const name = getText(card, ".spot-header h3");
+        const description = getText(card, ".spot-desc");
+        const distance = getText(card, ".dist-main");
+        const car = getText(card, ".dist-car");
+        const walk = getText(card, ".dist-walk");
+        const price = getText(card, ".price-tag");
+        const rating = getText(card, ".rating-pill");
+
+        // Fotografia
+        const modalImage = document.getElementById("detailImage");
+
+        modalImage.src = image ? image.src : "";
+        modalImage.alt = image ? image.alt : name;
+
+        // Informacionet e vendit
+        document.getElementById("detailCity").textContent = city;
+        document.getElementById("detailCategory").textContent = category;
+        document.getElementById("detailName").textContent = name;
+
+        document.getElementById("detailDistance").textContent = distance;
+        document.getElementById("detailCar").textContent = car;
+        document.getElementById("detailWalk").textContent = walk;
+
+        document.getElementById("detailDescription").textContent = description;
+
+        document.getElementById("detailPrice").textContent = price;
+        document.getElementById("detailRating").textContent = rating;
+
+       
+        const tagsContainer = document.getElementById("detailTags");
+
+        tagsContainer.innerHTML = "";
+
+        card.querySelectorAll(".tags-row .mini-tag").forEach(function (tag) {
+
+            const newTag = document.createElement("span");
+
+            newTag.className = "detail-tag";
+            newTag.textContent = tag.textContent.trim();
+
+            tagsContainer.appendChild(newTag);
+
+        });
+
+       
+        const mapsButton = document.getElementById("detailMaps");
+
+        if (map && map.href) {
+            mapsButton.href = map.href;
+            mapsButton.style.display = "flex";
+        } else {
+            mapsButton.style.display = "none";
+        }
+
+       
+        modal.classList.add("show");
+
+        document.body.classList.add("modal-open");
+
+        document.querySelector(".spot-modal-window").scrollTop = 0;
+
+    });
+
+   
+    function closeModal() {
+
+        modal.classList.remove("show");
+
+        document.body.classList.remove("modal-open");
+
+    }
+
+    modal.querySelector(".spot-modal-close").addEventListener("click", closeModal);
+
+    modal.querySelector(".spot-modal-overlay").addEventListener("click", closeModal);
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+            closeModal();
+        }
+
+    });
+
+});
+</script>
+
 <body>
 
     <header class="site-header">
@@ -1102,7 +1310,7 @@
 </article>
 <article class="spot-card">
     <div class="card-image-wrap">
-        <img src="images/guri-i-kuq.jpg" alt="Villa Guri i Kuq në Rugovë">
+        <img src="images/villagurikuq.jpg" alt="Villa Guri i Kuq në Rugovë">
 
         <div class="top-badges">
             <span class="badge-dark">
@@ -1249,7 +1457,7 @@
 
 <article class="spot-card">
     <div class="card-image-wrap">
-        <img src="images/shpella-gadimes.jpg" alt="Shpella e Gadimes në Lipjan">
+        <img src="images/shpella.jpg" alt="Shpella e Gadimes në Lipjan">
 
         <div class="top-badges">
             <span class="badge-dark">
@@ -1397,7 +1605,7 @@
 
 <article class="spot-card">
     <div class="card-image-wrap">
-        <img src="images/hija-e-maleve.jpg" alt="Hija e Maleve Restaurant në Ferizaj">
+        <img src="images/hijamaleve.jpg" alt="Hija e Maleve Restaurant në Ferizaj">
 
         <div class="top-badges">
             <span class="badge-dark">
@@ -1471,7 +1679,7 @@
 
 <article class="spot-card">
     <div class="card-image-wrap">
-        <img src="images/tiffany-brezovica.jpg" alt="Tiffany Brezovica">
+        <img src="images/tiffany.jpg" alt="Tiffany Brezovica">
 
         <div class="top-badges">
             <span class="badge-dark">
@@ -1543,7 +1751,7 @@
     </div>
 </article><article class="spot-card">
     <div class="card-image-wrap">
-        <img src="images/soho-suhareke.jpg" alt="SOHO CAFFE & Lounge Suharekë">
+        <img src="images/soho.jpg" alt="SOHO CAFFE & Lounge Suharekë">
 
         <div class="top-badges">
             <span class="badge-dark">
@@ -1617,7 +1825,7 @@
 
 <article class="spot-card">
     <div class="card-image-wrap">
-        <img src="images/stone-castle.jpg" alt="Stone Castle Vineyards & Winery në Rahovec">
+        <img src="images/rahovec.jpg" alt="Stone Castle Vineyards & Winery në Rahovec">
 
         <div class="top-badges">
             <span class="badge-dark">
@@ -1691,7 +1899,7 @@
 
 <article class="spot-card">
     <div class="card-image-wrap">
-        <img src="images/kalaja-kacanikut.jpg" alt="Restorant Kalaja & Gryka e Kaçanikut">
+        <img src="images/kalaja.jpg" alt="Restorant Kalaja & Gryka e Kaçanikut">
 
         <div class="top-badges">
             <span class="badge-dark">
@@ -1765,7 +1973,7 @@
 
 <article class="spot-card">
     <div class="card-image-wrap">
-        <img src="images/trofta-istog.jpg" alt="Hotel & Restorant Trofta Istog">
+        <img src="images/trofta.jpg" alt="Hotel & Restorant Trofta Istog">
 
         <div class="top-badges">
             <span class="badge-dark">
@@ -1836,6 +2044,1103 @@
         </div>
     </div>
 </article>
+<article class="spot-card">
+    <div class="card-image-wrap">
+        <img src="images/casa.jpg" alt="Casa Mia Fushë Kosovë">
+
+        <div class="top-badges">
+            <span class="badge-dark">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Fushë Kosovë
+            </span>
+            <span class="badge-dark badge-cat">Restorant & Lounge</span>
+        </div>
+
+        <div class="top-right-badges">
+            <span class="badge-lime">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
+                FOTO-SPOT
+            </span>
+            <button class="btn-save" aria-label="Ruaj">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"/></svg>
+            </button>
+        </div>
+
+        <span class="rating-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FACC15"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+            4.5 (1200+)
+        </span>
+    </div>
+
+    <div class="spot-body">
+        <div class="spot-header">
+            <h3>Casa Mia Fushë Kosovë</h3>
+            <span class="price-tag">5 - 18 €</span>
+        </div>
+
+        <p class="spot-desc">
+            Ambient modern dhe i ngrohtë në zemër të Fushë Kosovës – i njohur për pica artizanale, pasta italiane, ushqime të freskëta dhe shërbim të shkëlqyer për familje e shoqëri.
+        </p>
+
+        <div class="distance-box">
+            <p class="dist-main">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                1.2 km nga qendra e Fushë Kosovës
+            </p>
+            <div class="dist-times">
+                <span class="dist-car">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                    4 min me makinë
+                </span>
+                <span class="dist-walk">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg>
+                    14 min në këmbë
+                </span>
+            </div>
+        </div>
+
+        <div class="tags-row">
+            <span class="mini-tag">Kuzhinë Italiane</span>
+            <span class="mini-tag">Ambient Familjar</span>
+            <span class="mini-tag">Parking</span>
+        </div>
+
+        <div class="card-actions">
+            <a href="#" class="btn-card-dark">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                Detajet
+            </a>
+            <a href="https://maps.google.com/?q=Casa+Mia+Fushe+Kosove" target="_blank" class="btn-card-lime">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="m15 3 6 0 0 6"/><path d="M10 14 21 3"/></svg>
+                Google Maps
+            </a>
+        </div>
+    </div>
+</article>
+<article class="spot-card">
+    <div class="card-image-wrap">
+        <img src="images/gryka.jpg" alt="Restorant Gryka e Deçanit">
+
+        <div class="top-badges">
+            <span class="badge-dark">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Deçan
+            </span>
+            <span class="badge-dark badge-cat">Restorant Tradicional & Natyrë</span>
+        </div>
+
+        <div class="top-right-badges">
+            <span class="badge-lime">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
+                FOTO-SPOT
+            </span>
+            <button class="btn-save" aria-label="Ruaj">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"/></svg>
+            </button>
+        </div>
+
+        <span class="rating-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FACC15"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+            4.7 (500+)
+        </span>
+    </div>
+
+    <div class="spot-body">
+        <div class="spot-header">
+            <h3>Restorant Gryka e Deçanit</h3>
+            <span class="price-tag">6 - 18 €</span>
+        </div>
+
+        <p class="spot-desc">
+            Shijoni ushqime tradicionale të freskëta dhe skarë buzë lumit Lumbardh, në zemër të natyrës dhe ajrit të pastër të Grykës së Deçanit.
+        </p>
+
+        <div class="distance-box">
+            <p class="dist-main">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                3.5 km nga qendra e Deçanit (buzë lumit)
+            </p>
+            <div class="dist-times">
+                <span class="dist-car">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                    7 min me makinë
+                </span>
+                <span class="dist-walk">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg>
+                    45 min në këmbë
+                </span>
+            </div>
+        </div>
+
+        <div class="tags-row">
+            <span class="mini-tag">Ushqim Tradicional</span>
+            <span class="mini-tag">Buzë Lumit</span>
+            <span class="mini-tag">Ambient Familjar</span>
+        </div>
+
+        <div class="card-actions">
+            <a href="#" class="btn-card-dark">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                Detajet
+            </a>
+            <a href="https://maps.google.com/?q=Restaurant+Gryka+e+Decanit" target="_blank" class="btn-card-lime">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="m15 3 6 0 0 6"/><path d="M10 14 21 3"/></svg>
+                Google Maps
+            </a>
+        </div>
+    </div>
+</article>
+<article class="spot-card">
+    <div class="card-image-wrap">
+        <img src="images/KalajaVuçakut.jpg" alt="Kështjella e Vuçakut Drenas">
+
+        <div class="top-badges">
+            <span class="badge-dark">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Drenas
+            </span>
+            <span class="badge-dark badge-cat">Histori & Panoramë</span>
+        </div>
+
+        <div class="top-right-badges">
+            <span class="badge-lime">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
+                FOTO-SPOT
+            </span>
+            <button class="btn-save" aria-label="Ruaj">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"/></svg>
+            </button>
+        </div>
+
+        <span class="rating-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FACC15"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+            4.5 (140+)
+        </span>
+    </div>
+
+    <div class="spot-body">
+        <div class="spot-header">
+            <h3>Kështjella e Vuçakut</h3>
+            <span class="price-tag">Falas</span>
+        </div>
+
+        <p class="spot-desc">
+            Lokalitet arkeologjik dhe historik i vendosur mbi një kodër me pamje të gjerë të Drenicës – perfekt për një shëtitje të qetë pasdite.
+        </p>
+
+        <div class="distance-box">
+            <p class="dist-main">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                10 km nga qendra e Drenasit
+            </p>
+            <div class="dist-times">
+                <span class="dist-car">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                    16 min me makinë
+                </span>
+                <span class="dist-walk">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg>
+                    20 min ecje kodrës
+                </span>
+            </div>
+        </div>
+
+        <div class="tags-row">
+            <span class="mini-tag">Arkeologji</span>
+            <span class="mini-tag">Pamje Panoramike</span>
+            <span class="mini-tag">Qetësi</span>
+        </div>
+
+        <div class="card-actions">
+            <a href="#" class="btn-card-dark">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                Detajet
+            </a>
+            <a href="https://maps.google.com/?q=Keshtjella+e+Vucakut+Drenas" target="_blank" class="btn-card-lime">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="m15 3 6 0 0 6"/><path d="M10 14 21 3"/></svg>
+                Google Maps
+            </a>
+        </div>
+    </div>
+</article>
+<article class="spot-card">
+    <div class="card-image-wrap">
+        <img src="images/kalajavushtrris.jpg" alt="Kalaja e Vushtrrisë">
+
+        <div class="top-badges">
+            <span class="badge-dark">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Vushtrri
+            </span>
+            <span class="badge-dark badge-cat">Monument Historik</span>
+        </div>
+
+        <div class="top-right-badges">
+            <span class="badge-lime">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
+                FOTO-SPOT
+            </span>
+            <button class="btn-save" aria-label="Ruaj">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"/></svg>
+            </button>
+        </div>
+
+        <span class="rating-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FACC15"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+            4.6 (420+)
+        </span>
+    </div>
+
+    <div class="spot-body">
+        <div class="spot-header">
+            <h3>Kalaja e Vushtrrisë</h3>
+            <span class="price-tag">Falas</span>
+        </div>
+
+        <p class="spot-desc">
+            Një nga monumentet më të njohura mesjetare në zemër të qytetit, me mure antike të restauruara dhe oborr të këndshëm për shëtitje e fotografi.
+        </p>
+
+        <div class="distance-box">
+            <p class="dist-main">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                200 m nga qendra e Vushtrrisë
+            </p>
+            <div class="dist-times">
+                <span class="dist-car">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                    1 min me makinë
+                </span>
+                <span class="dist-walk">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg>
+                    3 min në këmbë
+                </span>
+            </div>
+        </div>
+
+        <div class="tags-row">
+            <span class="mini-tag">Trashëgimi Kulturore</span>
+            <span class="mini-tag">Në Qendër</span>
+            <span class="mini-tag">Shëtitje</span>
+        </div>
+
+        <div class="card-actions">
+            <a href="#" class="btn-card-dark">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                Detajet
+            </a>
+            <a href="https://maps.google.com/?q=Kalaja+e+Vushtrrise" target="_blank" class="btn-card-lime">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="m15 3 6 0 0 6"/><path d="M10 14 21 3"/></svg>
+                Google Maps
+            </a>
+        </div>
+    </div>
+</article>
+<article class="spot-card">
+    <div class="card-image-wrap">
+        <img src="images/batllava.jpg" alt="Liqeni i Batllavës Podujevë">
+
+        <div class="top-badges">
+            <span class="badge-dark">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Podujevë
+            </span>
+            <span class="badge-dark badge-cat">Liqen & Rekreacion</span>
+        </div>
+
+        <div class="top-right-badges">
+            <span class="badge-lime">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
+                FOTO-SPOT
+            </span>
+            <button class="btn-save" aria-label="Ruaj">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"/></svg>
+            </button>
+        </div>
+
+        <span class="rating-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FACC15"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+            4.7 (1500+)
+        </span>
+    </div>
+
+    <div class="spot-body">
+        <div class="spot-header">
+            <h3>Liqeni i Batllavës</h3>
+            <span class="price-tag">Falas</span>
+        </div>
+
+        <p class="spot-desc">
+            Destinacioni kryesor për relaks buzë ujit në rajonin e Llapit – ideal për piknik, shëtitje, kafe me pamje nga liqeni dhe perëndime spektakolare.
+        </p>
+
+        <div class="distance-box">
+            <p class="dist-main">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                13 km nga qendra e Podujevës
+            </p>
+            <div class="dist-times">
+                <span class="dist-car">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                    18 min me makinë
+                </span>
+                <span class="dist-walk">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg>
+                    Shëtitore buzë liqenit
+                </span>
+            </div>
+        </div>
+
+        <div class="tags-row">
+            <span class="mini-tag">Piknik & Relaks</span>
+            <span class="mini-tag">Buzë Ujit</span>
+            <span class="mini-tag">Restorante</span>
+        </div>
+
+        <div class="card-actions">
+            <a href="#" class="btn-card-dark">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                Detajet
+            </a>
+            <a href="https://maps.google.com/?q=Liqeni+i+Batllaves" target="_blank" class="btn-card-lime">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="m15 3 6 0 0 6"/><path d="M10 14 21 3"/></svg>
+                Google Maps
+            </a>
+        </div>
+    </div>
+</article>
+<article class="spot-card">
+    <div class="card-image-wrap">
+        <img src="images/konaku.jpg" alt="Restaurant Konaku Prizren">
+
+        <div class="top-badges">
+            <span class="badge-dark">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Prizren
+            </span>
+            <span class="badge-dark badge-cat">Restorant Tradicional</span>
+        </div>
+
+        <div class="top-right-badges">
+            <span class="badge-lime">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
+                FOTO-SPOT
+            </span>
+            <button class="btn-save" aria-label="Ruaj">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"/></svg>
+            </button>
+        </div>
+
+        <span class="rating-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FACC15"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+            4.6 (700+)
+        </span>
+    </div>
+
+    <div class="spot-body">
+        <div class="spot-header">
+            <h3>Restaurant Konaku</h3>
+            <span class="price-tag">5 - 16 €</span>
+        </div>
+
+        <p class="spot-desc">
+            Ambient autentik me dru e detaje të vjetra prizrenase – shijoni tava tradicionale, qebapa dhe ushqime shtëpie mu në zonën historike afër Shatërvanit.
+        </p>
+
+        <div class="distance-box">
+            <p class="dist-main">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                250 m nga Shatërvani (Prizren)
+            </p>
+            <div class="dist-times">
+                <span class="dist-car">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                    2 min me makinë
+                </span>
+                <span class="dist-walk">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg>
+                    3 min në këmbë
+                </span>
+            </div>
+        </div>
+
+        <div class="tags-row">
+            <span class="mini-tag">Kuzhinë Tradicionale</span>
+            <span class="mini-tag">Zonë Historike</span>
+            <span class="mini-tag">Ambient Familjar</span>
+        </div>
+
+        <div class="card-actions">
+            <a href="#" class="btn-card-dark">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                Detajet
+            </a>
+            <a href="https://maps.google.com/?q=Restaurant+Konaku+Prizren" target="_blank" class="btn-card-lime">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="m15 3 6 0 0 6"/><path d="M10 14 21 3"/></svg>
+                Google Maps
+            </a>
+        </div>
+    </div>
+</article>
+<article class="spot-card">
+    <div class="card-image-wrap">
+        <img src="images/prishtinamall.jpg" alt="Prishtina Mall">
+
+        <div class="top-badges">
+            <span class="badge-dark">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Prishtinë / Lipjan
+            </span>
+            <span class="badge-dark badge-cat">Qendër Tregtare & Argëtim</span>
+        </div>
+
+        <div class="top-right-badges">
+            <span class="badge-lime">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
+                FOTO-SPOT
+            </span>
+            <button class="btn-save" aria-label="Ruaj">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"/></svg>
+            </button>
+        </div>
+
+        <span class="rating-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FACC15"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+            4.6 (2500+)
+        </span>
+    </div>
+
+    <div class="spot-body">
+        <div class="spot-header">
+            <h3>Prishtina Mall</h3>
+            <span class="price-tag">Hyrja Falas</span>
+        </div>
+
+        <p class="spot-desc">
+            Qendra më e madhe tregtare në rajon – me mbi 200 brende ndërkombëtare, kinema moderne, zona lojërash për fëmijë e të rritur dhe restorante të shumta.
+        </p>
+
+        <div class="distance-box">
+            <p class="dist-main">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Magjistralja Prishtinë - Ferizaj (Llapnasellë)
+            </p>
+            <div class="dist-times">
+                <span class="dist-car">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                    10 min nga Lipjani
+                </span>
+                <span class="dist-walk">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg>
+                    Parking Falas
+                </span>
+            </div>
+        </div>
+
+        <div class="tags-row">
+            <span class="mini-tag">Shopping</span>
+            <span class="mini-tag">Kinema & Argëtim</span>
+            <span class="mini-tag">Food Court</span>
+        </div>
+
+        <div class="card-actions">
+            <a href="#" class="btn-card-dark">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                Detajet
+            </a>
+            <a href="https://maps.google.com/?q=Prishtina+Mall" target="_blank" class="btn-card-lime">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="m15 3 6 0 0 6"/><path d="M10 14 21 3"/></svg>
+                Google Maps
+            </a>
+        </div>
+    </div>
+</article>
+<article class="spot-card">
+    <div class="card-image-wrap">
+        <img src="images/albi.jpg" alt="Albi Mall Prishtinë">
+
+        <div class="top-badges">
+            <span class="badge-dark">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Prishtinë
+            </span>
+            <span class="badge-dark badge-cat">Qendër Tregtare & Kinema</span>
+        </div>
+
+        <div class="top-right-badges">
+            <span class="badge-lime">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
+                FOTO-SPOT
+            </span>
+            <button class="btn-save" aria-label="Ruaj">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"/></svg>
+            </button>
+        </div>
+
+        <span class="rating-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FACC15"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+            4.5 (3500+)
+        </span>
+    </div>
+
+    <div class="spot-body">
+        <div class="spot-header">
+            <h3>Albi Mall</h3>
+            <span class="price-tag">Hyrja Falas</span>
+        </div>
+
+        <p class="spot-desc">
+            Një nga qendrat tregtare më të frekuentuara në kryeqytet – plot dyqane të njohura, Cineplexx për filma të fundit, restorante dhe zona argëtimi.
+        </p>
+
+        <div class="distance-box">
+            <p class="dist-main">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Lagjja Veternik, Prishtinë
+            </p>
+            <div class="dist-times">
+                <span class="dist-car">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                    15 min nga Lipjani
+                </span>
+                <span class="dist-walk">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg>
+                    Parking Falas
+                </span>
+            </div>
+        </div>
+
+        <div class="tags-row">
+            <span class="mini-tag">Shopping</span>
+            <span class="mini-tag">Cineplexx</span>
+            <span class="mini-tag">Restorante</span>
+        </div>
+
+        <div class="card-actions">
+            <a href="#" class="btn-card-dark">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                Detajet
+            </a>
+            <a href="https://maps.google.com/?q=Albi+Mall+Prishtine" target="_blank" class="btn-card-lime">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="m15 3 6 0 0 6"/><path d="M10 14 21 3"/></svg>
+                Google Maps
+            </a>
+        </div>
+    </div>
+</article>
+<article class="spot-card">
+    <div class="card-image-wrap">
+        <img src="images/galeria.jpg" alt="Galeria Shopping Mall Prizren">
+
+        <div class="top-badges">
+            <span class="badge-dark">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Prizren
+            </span>
+            <span class="badge-dark badge-cat">Qendër Tregtare & Argëtim</span>
+        </div>
+
+        <div class="top-right-badges">
+            <span class="badge-lime">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
+                FOTO-SPOT
+            </span>
+            <button class="btn-save" aria-label="Ruaj">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"/></svg>
+            </button>
+        </div>
+
+        <span class="rating-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FACC15"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+            4.5 (1800+)
+        </span>
+    </div>
+
+    <div class="spot-body">
+        <div class="spot-header">
+            <h3>Galeria Shopping Mall</h3>
+            <span class="price-tag">Hyrja Falas</span>
+        </div>
+
+        <p class="spot-desc">
+            Qendra kryesore tregtare në Prizren – me brende të njohura ndërkombëtare, kinema moderne, kafene të këndshme dhe kënd lojërash për fëmijë.
+        </p>
+
+        <div class="distance-box">
+            <p class="dist-main">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                3.5 km nga qendra e Prizrenit (Rruga e Gjakovës)
+            </p>
+            <div class="dist-times">
+                <span class="dist-car">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                    8 min nga Shatërvani
+                </span>
+                <span class="dist-walk">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg>
+                    Parking Falas
+                </span>
+            </div>
+        </div>
+
+        <div class="tags-row">
+            <span class="mini-tag">Shopping</span>
+            <span class="mini-tag">Kinema</span>
+            <span class="mini-tag">Food Court</span>
+        </div>
+
+        <div class="card-actions">
+            <a href="#" class="btn-card-dark">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                Detajet
+            </a>
+            <a href="https://maps.google.com/?q=Galeria+Shopping+Mall+Prizren" target="_blank" class="btn-card-lime">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="m15 3 6 0 0 6"/><path d="M10 14 21 3"/></svg>
+                Google Maps
+            </a>
+        </div>
+    </div>
+</article>
+<article class="spot-card">
+    <div class="card-image-wrap">
+        <img src="images/muzeu.jpg" alt="Muzeu Kombëtar i Kosovës Prishtinë">
+
+        <div class="top-badges">
+            <span class="badge-dark">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Prishtinë
+            </span>
+            <span class="badge-dark badge-cat">Muze & Histori</span>
+        </div>
+
+        <div class="top-right-badges">
+            <span class="badge-lime">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
+                FOTO-SPOT
+            </span>
+            <button class="btn-save" aria-label="Ruaj">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"/></svg>
+            </button>
+        </div>
+
+        <span class="rating-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FACC15"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+            4.6 (1100+)
+        </span>
+    </div>
+
+    <div class="spot-body">
+        <div class="spot-header">
+            <h3>Muzeu Kombëtar i Kosovës</h3>
+            <span class="price-tag">Hyrja Falas</span>
+        </div>
+
+        <p class="spot-desc">
+            Institucioni më i rëndësishëm i trashëgimisë kulturore në vend – zbuloni artefakte mijëravjeçare, duke përfshirë figurinën e famshme "Hyjnesha në Fron".
+        </p>
+
+        <div class="distance-box">
+            <p class="dist-main">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                300 m nga Sheshi Skënderbeu (Qendër)
+            </p>
+            <div class="dist-times">
+                <span class="dist-car">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                    2 min me makinë
+                </span>
+                <span class="dist-walk">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg>
+                    4 min në këmbë
+                </span>
+            </div>
+        </div>
+
+        <div class="tags-row">
+            <span class="mini-tag">Arkeologji</span>
+            <span class="mini-tag">Histori</span>
+            <span class="mini-tag">Kulturë</span>
+        </div>
+
+        <div class="card-actions">
+            <a href="#" class="btn-card-dark">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                Detajet
+            </a>
+            <a href="https://maps.google.com/?q=Muzeu+Kombetar+i+Kosoves+Prishtine" target="_blank" class="btn-card-lime">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="m15 3 6 0 0 6"/><path d="M10 14 21 3"/></svg>
+                Google Maps
+            </a>
+        </div>
+    </div>
+</article>
+<article class="spot-card">
+    <div class="card-image-wrap">
+        <img src="images/the-village-2-1.jpg" alt="The Village Shopping & Fun Ferizaj">
+
+        <div class="top-badges">
+            <span class="badge-dark">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Ferizaj
+            </span>
+            <span class="badge-dark badge-cat">Qendër Tregtare & Argëtim</span>
+        </div>
+
+        <div class="top-right-badges">
+            <span class="badge-lime">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
+                FOTO-SPOT
+            </span>
+            <button class="btn-save" aria-label="Ruaj">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"/></svg>
+            </button>
+        </div>
+
+        <span class="rating-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FACC15"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+            4.5 (1200+)
+        </span>
+    </div>
+
+    <div class="spot-body">
+        <div class="spot-header">
+            <h3>The Village Shopping & Fun</h3>
+            <span class="price-tag">Hyrja Falas</span>
+        </div>
+
+        <p class="spot-desc">
+            Destinacion modern për shopping, gastronomi dhe argëtim në Ferizaj – me dyqane të njohura, kafene të këndshme dhe hapësira të dedikuara për fëmijë e familje.
+        </p>
+
+        <div class="distance-box">
+            <p class="dist-main">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                3.5 km nga qendra e Ferizajt (Magjistralja Prishtinë-Shkup)
+            </p>
+            <div class="dist-times">
+                <span class="dist-car">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                    7 min nga qendra
+                </span>
+                <span class="dist-walk">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg>
+                    Parking Falas
+                </span>
+            </div>
+        </div>
+
+        <div class="tags-row">
+            <span class="mini-tag">Shopping</span>
+            <span class="mini-tag">Kafene & Ushqim</span>
+            <span class="mini-tag">Kënd Lojërash</span>
+        </div>
+
+        <div class="card-actions">
+            <a href="#" class="btn-card-dark">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                Detajet
+            </a>
+            <a href="https://maps.google.com/?q=The+Village+Shopping+%26+Fun+Ferizaj" target="_blank" class="btn-card-lime">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="m15 3 6 0 0 6"/><path d="M10 14 21 3"/></svg>
+                Google Maps
+            </a>
+        </div>
+    </div>
+</article>
+<article class="spot-card">
+    <div class="card-image-wrap">
+        <img src="images/Ujevara_e_Mirushes.JPG" alt="Ujëvara e Mirushës">
+
+        <div class="top-badges">
+            <span class="badge-dark">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Klinë / Malishevë
+            </span>
+            <span class="badge-dark badge-cat">Park Natyror & Ujëvara</span>
+        </div>
+
+        <div class="top-right-badges">
+            <span class="badge-lime">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
+                FOTO-SPOT
+            </span>
+            <button class="btn-save" aria-label="Ruaj">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"/></svg>
+            </button>
+        </div>
+
+        <span class="rating-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FACC15"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+            4.8 (1800+)
+        </span>
+    </div>
+
+    <div class="spot-body">
+        <div class="spot-header">
+            <h3>Ujëvara e Mirushës</h3>
+            <span class="price-tag">Hyrja Falas</span>
+        </div>
+
+        <p class="spot-desc">
+            Një nga mrekullitë më të bukura natyrore të Kosovës – kanion madhështor me 13 liqene dhe ujëvara të kristalta, perfekt për ecje në natyrë dhe fotografi.
+        </p>
+
+        <div class="distance-box">
+            <p class="dist-main">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                18 km nga Klina (Monument Natyre)
+            </p>
+            <div class="dist-times">
+                <span class="dist-car">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                    25 min nga Klina
+                </span>
+                <span class="dist-walk">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg>
+                    15 min ecje deri te ujëvara
+                </span>
+            </div>
+        </div>
+
+        <div class="tags-row">
+            <span class="mini-tag">13 Liqene</span>
+            <span class="mini-tag">Hiking & Natyrë</span>
+            <span class="mini-tag">Monument Natyre</span>
+        </div>
+
+        <div class="card-actions">
+            <a href="#" class="btn-card-dark">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                Detajet
+            </a>
+            <a href="https://maps.google.com/?q=Ujevara+e+Mirushes" target="_blank" class="btn-card-lime">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="m15 3 6 0 0 6"/><path d="M10 14 21 3"/></svg>
+                Google Maps
+            </a>
+        </div>
+    </div>
+</article>
+<article class="spot-card">
+    <div class="card-image-wrap">
+        <img src="images/abiqarshia.jpg" alt="Abi Çarshia Prizren">
+
+        <div class="top-badges">
+            <span class="badge-dark">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Prizren
+            </span>
+            <span class="badge-dark badge-cat">Qendër Tregtare & Shëtitje</span>
+        </div>
+
+        <div class="top-right-badges">
+            <span class="badge-lime">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
+                FOTO-SPOT
+            </span>
+            <button class="btn-save" aria-label="Ruaj">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"/></svg>
+            </button>
+        </div>
+
+        <span class="rating-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FACC15"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+            4.5 (1500+)
+        </span>
+    </div>
+
+    <div class="spot-body">
+        <div class="spot-header">
+            <h3>Abi Çarshia</h3>
+            <span class="price-tag">Hyrja Falas</span>
+        </div>
+
+        <p class="spot-desc">
+            Qendër tregtare moderne me dizajn të hapur që ndërthur stilin e çarshisë tradicionale me dyqane bashkëkohore, kafene, restorante dhe argëtim.
+        </p>
+
+        <div class="distance-box">
+            <p class="dist-main">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Hyrja e Prizrenit (Rruga Tirana)
+            </p>
+            <div class="dist-times">
+                <span class="dist-car">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                    5 min nga Shatërvani
+                </span>
+                <span class="dist-walk">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg>
+                    Parking Falas
+                </span>
+            </div>
+        </div>
+
+        <div class="tags-row">
+            <span class="mini-tag">Shopping</span>
+            <span class="mini-tag">Ambient i Hapur</span>
+            <span class="mini-tag">Kafene & Ushqim</span>
+        </div>
+
+        <div class="card-actions">
+            <a href="#" class="btn-card-dark">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                Detajet
+            </a>
+            <a href="https://maps.google.com/?q=Abi+Carshia+Prizren" target="_blank" class="btn-card-lime">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="m15 3 6 0 0 6"/><path d="M10 14 21 3"/></svg>
+                Google Maps
+            </a>
+        </div>
+    </div>
+</article>
+<article class="spot-card">
+    <div class="card-image-wrap">
+        <img src="images/vali-ranch-resort-is.jpg" alt="Vali Ranch Gjilan">
+
+        <div class="top-badges">
+            <span class="badge-dark">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Gjilan
+            </span>
+            <span class="badge-dark badge-cat">Resort & Kalërim</span>
+        </div>
+
+        <div class="top-right-badges">
+            <span class="badge-lime">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
+                FOTO-SPOT
+            </span>
+            <button class="btn-save" aria-label="Ruaj">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"/></svg>
+            </button>
+        </div>
+
+        <span class="rating-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FACC15"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+            4.5 (1400+)
+        </span>
+    </div>
+
+    <div class="spot-body">
+        <div class="spot-header">
+            <h3>Vali Ranch</h3>
+            <span class="price-tag">5 - 20 €</span>
+        </div>
+
+        <p class="spot-desc">
+            Resort i njohur në natyrë me fermë kuajsh për kalërim, restorant me ushqime tradicionale dhe aktivitete të shumta për familje e fëmijë larg zhurmës së qytetit.
+        </p>
+
+        <div class="distance-box">
+            <p class="dist-main">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Përlepnicë, Gjilan (Rruga Gjilan - Kamenicë)
+            </p>
+            <div class="dist-times">
+                <span class="dist-car">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                    10 min nga qendra e Gjilanit
+                </span>
+                <span class="dist-walk">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg>
+                    Parking Falas
+                </span>
+            </div>
+        </div>
+
+        <div class="tags-row">
+            <span class="mini-tag">Kalërim</span>
+            <span class="mini-tag">Natyrë & Familje</span>
+            <span class="mini-tag">Restorant & Hotel</span>
+        </div>
+
+        <div class="card-actions">
+            <a href="#" class="btn-card-dark">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                Detajet
+            </a>
+            <a href="https://maps.google.com/?q=Vali+Ranch+Gjilan" target="_blank" class="btn-card-lime">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="m15 3 6 0 0 6"/><path d="M10 14 21 3"/></svg>
+                Google Maps
+            </a>
+        </div>
+    </div>
+</article>
+<article class="spot-card">
+    <div class="card-image-wrap">
+        <img src="images/parkuarinjve.jpg" alt="Parku i Arinjve Bear Sanctuary Prishtina">
+
+        <div class="top-badges">
+            <span class="badge-dark">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Prishtinë (Mramor)
+            </span>
+            <span class="badge-dark badge-cat">Park Natyror & Rezervat</span>
+        </div>
+
+        <div class="top-right-badges">
+            <span class="badge-lime">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
+                FOTO-SPOT
+            </span>
+            <button class="btn-save" aria-label="Ruaj">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"/></svg>
+            </button>
+        </div>
+
+        <span class="rating-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FACC15"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+            4.7 (1900+)
+        </span>
+    </div>
+
+    <div class="spot-body">
+        <div class="spot-header">
+            <h3>Parku i Arinjve</h3>
+            <span class="price-tag">1 - 3 €</span>
+        </div>
+
+        <p class="spot-desc">
+            Strehimorja unike për arinjtë e murrmë të shpëtuar në një pyll natyror të hapur – eksperiencë e veçantë edukative, ecje në ajër të pastër dhe qetësi pranë Liqenit të Badovcit.
+        </p>
+
+        <div class="distance-box">
+            <p class="dist-main">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Fshati Mramor (afër Liqenit të Badovcit)
+            </p>
+            <div class="dist-times">
+                <span class="dist-car">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                    20 min nga Prishtina
+                </span>
+                <span class="dist-walk">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg>
+                    Parking Falas
+                </span>
+            </div>
+        </div>
+
+        <div class="tags-row">
+            <span class="mini-tag">Arinj & Natyrë</span>
+            <span class="mini-tag">Për Familje</span>
+            <span class="mini-tag">Edukative</span>
+        </div>
+
+        <div class="card-actions">
+            <a href="#" class="btn-card-dark">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                Detajet
+            </a>
+            <a href="https://maps.google.com/?q=Bear+Sanctuary+Prishtina+Mramor" target="_blank" class="btn-card-lime">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="m15 3 6 0 0 6"/><path d="M10 14 21 3"/></svg>
+                Google Maps
+            </a>
+        </div>
+    </div>
+</article>
+
+
 
 
 
