@@ -907,8 +907,8 @@ body.modal-open {
 }
 
 .dynamic-greeting {
-    display: inline-block;
-    margin-bottom: 12px;
-    font-size: 14px;
+    margin-left: 14px;
     color: #a1a1aa;
 }
+    
+
