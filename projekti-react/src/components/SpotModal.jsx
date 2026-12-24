@@ -1,58 +1,93 @@
+import React, { useEffect } from "react";
+
 export default function SpotModal({ spot, onClose }) {
+  useEffect(() => {
+    if (!spot) return;
+
+    document.body.classList.add("modal-open");
+    const handleEsc = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleEsc);
+
+    return () => {
+      document.body.classList.remove("modal-open");
+      window.removeEventListener("keydown", handleEsc);
+    };
+  }, [spot, onClose]);
+
   if (!spot) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
-      onClick={onClose}
-    >
-      <div
-        className="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-lg w-full overflow-hidden text-white"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="relative h-56">
-          <img
-            src={spot.image}
-            alt={spot.name}
-            className="w-full h-full object-cover"
-          />
-          <button
-            onClick={onClose}
-            className="absolute top-3 right-3 bg-black/70 hover:bg-black text-white px-3 py-1 rounded-full text-sm cursor-pointer"
-          >
-            Mbyll ✕
-          </button>
+    <div id="spotDetailsModal" className="spot-details-modal show">
+      <div className="spot-modal-overlay" onClick={onClose}></div>
+
+      <div className="spot-modal-window">
+        <button className="spot-modal-close" type="button" onClick={onClose}>
+          <span>✕</span> Mbyll
+        </button>
+
+        <div className="spot-modal-cover">
+          <img src={spot.image} alt={spot.alt} />
+          <div className="spot-modal-cover-gradient"></div>
+          <div className="spot-modal-cover-info">
+            <div className="spot-modal-badges">
+              <span>{spot.city}</span>
+              <span id="detailCategory">{spot.category}</span>
+              <span className="detail-photo-badge">Foto-Spot</span>
+            </div>
+            <h2>{spot.name}</h2>
+          </div>
         </div>
 
-        <div className="p-5 space-y-4">
-          <div>
-            <p className="text-xs text-lime-400 font-semibold">
-              {spot.city} • {spot.category}
-            </p>
-            <h2 className="text-2xl font-bold mt-1">{spot.name}</h2>
+        <div className="spot-modal-content">
+          <div className="spot-modal-distance">
+            <div className="detail-distance-item">
+              <span>LARGËSIA NGA QENDRA</span>
+              <strong>{spot.distance}</strong>
+            </div>
+            <div className="detail-distance-item">
+              <span>KOHA ME MAKINË</span>
+              <strong>{spot.carTime}</strong>
+            </div>
+            <div className="detail-distance-item">
+              <span>KOHA NË KËMBË</span>
+              <strong>{spot.walkTime}</strong>
+            </div>
           </div>
 
-          <p className="text-zinc-300 text-sm">{spot.description}</p>
+          <div className="detail-section">
+            <h3>PËRSHKRIMI I VENDIT</h3>
+            <p>{spot.description}</p>
+          </div>
 
-          <div className="grid grid-cols-2 gap-3 text-sm bg-zinc-950 p-3 rounded-xl">
+          <div className="detail-section">
+            <h3>REKOMANDOHEN NGA VEÇORITË E VENDIT</h3>
+            <div className="detail-tags">
+              {spot.tags.map((tag) => (
+                <span key={tag} className="detail-tag">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="detail-summary">
             <div>
-              <span className="text-zinc-500 text-xs block">ÇMIMI</span>
+              <span>ÇMIMI MESATAR PËR PERSON</span>
               <strong>{spot.price}</strong>
             </div>
             <div>
-              <span className="text-zinc-500 text-xs block">VLERËSIMI</span>
-              <strong>★ {spot.rating}</strong>
+              <span>VLERËSIMI I VIZITORËVE</span>
+              <strong>{spot.rating}</strong>
             </div>
           </div>
 
-          <a
-            href={spot.mapsUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="block w-full bg-lime-400 hover:bg-lime-300 text-zinc-950 font-semibold py-2.5 rounded-xl text-center transition"
-          >
-            ↗ Hape në Google Maps
-          </a>
+          <div className="detail-modal-actions">
+            <a href={spot.mapsUrl} target="_blank" rel="noopener noreferrer">
+              ↗ Hape në Google Maps
+            </a>
+          </div>
         </div>
       </div>
     </div>

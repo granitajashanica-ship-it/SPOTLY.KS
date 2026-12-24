@@ -1,82 +1,198 @@
-import { useState } from "react";
-import { spots } from "./data/spots";
+import React, { useState, useEffect, useRef } from "react";
+import { spotsData } from "./data/spots";
 import SpotCard from "./components/SpotCard";
 import SpotModal from "./components/SpotModal";
 
 export default function App() {
-  const [savedIds, setSavedIds] = useState([]);
   const [selectedSpot, setSelectedSpot] = useState(null);
-  const [filterCity, setFilterCity] = useState("Të gjitha");
+  const [savedIds, setSavedIds] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("savedSpotsReact")) || [];
+    } catch {
+      return [];
+    }
+  });
+  const [toast, setToast] = useState("");
+  const [showSavedBox, setShowSavedBox] = useState(false);
+  const toastTimer = useRef(null);
 
-  const cities = ["Të gjitha", ...new Set(spots.map((s) => s.city))];
+  const savedSpotsList = spotsData.filter((spot) => savedIds.includes(spot.id));
 
-  const filteredSpots =
-    filterCity === "Të gjitha"
-      ? spots
-      : spots.filter((s) => s.city === filterCity);
+  useEffect(() => {
+    localStorage.setItem("savedSpotsReact", JSON.stringify(savedIds));
+  }, [savedIds]);
 
-  const toggleSave = (id) => {
-    setSavedIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+  const showToast = (msg) => {
+    setToast(msg);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => {
+      setToast("");
+    }, 2500);
   };
 
+  const handleToggleSave = (id) => {
+    setSavedIds((prev) => {
+      const exists = prev.includes(id);
+      if (exists) {
+        showToast(`${id} u hoq nga Të Ruajturat`);
+        return prev.filter((item) => item !== id);
+      } else {
+        showToast(`${id} u ruajt te Të Ruajturat!`);
+        return [...prev, id];
+      }
+    });
+  };
+
+  const now = new Date();
+  const hour = now.getHours();
+  let greeting = "Mirëmbrëma";
+  if (hour >= 5 && hour < 12) greeting = "Mirëmëngjes";
+  else if (hour >= 12 && hour < 18) greeting = "Mirëdita";
+
+  const formattedDate = now.toLocaleDateString("sq-AL", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
   return (
-    <div className="min-h-screen bg-zinc-950 text-white">
-      <header className="border-b border-zinc-800 sticky top-0 bg-zinc-950/90 backdrop-blur z-40">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          <h1 className="text-2xl font-extrabold tracking-tight">
-            SP<span className="text-lime-400">O</span>TLY
-          </h1>
-          <span className="bg-zinc-900 border border-zinc-800 px-4 py-1.5 rounded-full text-sm">
-            Të ruajtura: <strong className="text-lime-400">{savedIds.length}</strong>
-          </span>
+    <>
+      {toast && <div className="spotly-toast show">{toast}</div>}
+
+      <header className="site-header">
+        <div className="container top-bar">
+          <a href="#top" className="brand-logo">
+            <svg width="36" height="42" viewBox="0 0 44 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="spotlyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#10B981" />
+                  <stop offset="100%" stopColor="#84CC16" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M28 8C28 5.5 25.5 4 22 4C17.5 4 14 7 14 11C14 15.5 20 17 25 19.5C30 22 34 25.5 34 31C34 37.5 26 43 22 46C18 43 10 37.5 10 31C10 27.5 12 24.5 15 23"
+                stroke="url(#spotlyGrad)"
+                strokeWidth="4.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <circle cx="22" cy="28" r="2.8" fill="url(#spotlyGrad)" />
+              <ellipse cx="22" cy="49" rx="11" ry="2.2" stroke="url(#spotlyGrad)" strokeWidth="2" />
+            </svg>
+            <span className="logo-text">
+              SP<span className="lime-o">O</span>TLY
+            </span>
+          </a>
+
+          <div className="header-actions" style={{ position: "relative" }}>
+            <button
+              type="button"
+              className="btn-saved"
+              onClick={() => setShowSavedBox((prev) => !prev)}
+              style={{ cursor: "pointer" }}
+            >
+              Të Ruajtura ({savedIds.length})
+            </button>
+            <a href="#vendet" className="btn-login">
+              Kyçu
+            </a>
+
+            {showSavedBox && (
+              <div className="saved-dropdown-box">
+                <div className="saved-dropdown-header">
+                  <h4>Vendet e ruajtura ({savedSpotsList.length})</h4>
+                  <button type="button" onClick={() => setShowSavedBox(false)}>
+                    ✕
+                  </button>
+                </div>
+
+                {savedSpotsList.length === 0 ? (
+                  <p className="saved-empty">Nuk keni ruajtur ende asnjë vend.</p>
+                ) : (
+                  <ul className="saved-list">
+                    {savedSpotsList.map((spot) => (
+                      <li key={spot.id} className="saved-item">
+                        <img src={spot.image} alt={spot.name} />
+                        <div
+                          className="saved-item-info"
+                          onClick={() => {
+                            setSelectedSpot(spot);
+                            setShowSavedBox(false);
+                          }}
+                        >
+                          <strong>{spot.name}</strong>
+                          <span>
+                            {spot.city} • {spot.price}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          className="saved-remove-btn"
+                          onClick={() => handleToggleSave(spot.id)}
+                          title="Hiqe"
+                        >
+                          ✕
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+          </div>
         </div>
+
+        <nav className="pill-nav">
+          <div className="container nav-pills">
+            <a href="#top" className="pill active">Eksploro</a>
+            <a href="#vendet" className="pill">Ruleta</a>
+            <a href="#vendet" className="pill">Planifikuesi</a>
+            <a href="#vendet" className="pill">Profili</a>
+            <a href="#vendet" className="pill">Propozo</a>
+            <a href="#vendet" className="pill">Rreth Nesh</a>
+          </div>
+        </nav>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 py-10 space-y-8">
-        <section className="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 text-center space-y-4">
-          <span className="inline-block text-xs font-semibold tracking-wider text-lime-400 bg-lime-400/10 px-3 py-1 rounded-full">
-            KËRKUESI I VENDEVE NË KOSOVË
-          </span>
-          <h2 className="text-4xl md:text-5xl font-extrabold">
-            Ku po dalim sot në <span className="text-lime-400">Kosovë?</span>
-          </h2>
-          <p className="text-zinc-400 max-w-2xl mx-auto">
-            Zbuloni kafenetë më ikonike, restorantet tradicionale dhe pamjet panoramike në Kosovë — e ndërtuar me React dhe Tailwind CSS.
-          </p>
+      <main id="top">
+        <section className="container">
+          <div className="hero-card">
+            <span className="hero-badge">KËRKUESI I VENDEVE NË KOSOVË</span>
+            <p className="dynamic-greeting" style={{ display: "block" }}>
+              {greeting}! • {formattedDate}
+            </p>
+            <h1 className="hero-title">
+              <span className="title-left">Ku po dalim sot në </span>
+              <span className="title-right">Kosovë?</span>
+            </h1>
+            <p className="hero-subtitle">
+              Zbuloni kafenetë më ikonike, restorantet tradicionale, pamjet panoramike dhe perlat e fshehura me distancë reale, meny speciale dhe orientim me Google Maps.
+            </p>
+            <div className="hero-buttons">
+              <a href="#vendet" className="btn-lime">Gjej Vende Afër Meje</a>
+              <a href="#vendet" className="btn-dark">Rrotullo Ruletën Surprizë</a>
+              <a href="#vendet" className="btn-dark">Planifiko Udhëtimin (Buxheti)</a>
+            </div>
+          </div>
         </section>
 
-        <div className="flex flex-wrap gap-2">
-          {cities.map((city) => (
-            <button
-              key={city}
-              onClick={() => setFilterCity(city)}
-              className={`px-4 py-1.5 rounded-full text-sm font-medium transition cursor-pointer ${
-                filterCity === city
-                  ? "bg-lime-400 text-zinc-950"
-                  : "bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-600"
-              }`}
-            >
-              {city}
-            </button>
-          ))}
-        </div>
-
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredSpots.map((spot) => (
-            <SpotCard
-              key={spot.id}
-              spot={spot}
-              isSaved={savedIds.includes(spot.id)}
-              onToggleSave={toggleSave}
-              onOpenDetails={setSelectedSpot}
-            />
-          ))}
+        <section id="vendet" className="container places-section">
+          <div className="places-grid">
+            {spotsData.map((spot) => (
+              <SpotCard
+                key={spot.id}
+                spot={spot}
+                isSaved={savedIds.includes(spot.id)}
+                onToggleSave={handleToggleSave}
+                onOpenDetails={setSelectedSpot}
+              />
+            ))}
+          </div>
         </section>
       </main>
 
       <SpotModal spot={selectedSpot} onClose={() => setSelectedSpot(null)} />
-    </div>
+    </>
   );
 }
