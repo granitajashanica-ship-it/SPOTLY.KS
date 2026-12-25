@@ -1,0 +1,270 @@
+.ruleta-page {
+  max-width: 980px;
+  padding-top: 24px;
+  padding-bottom: 50px;
+}
+
+.filter-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 14px 20px;
+  margin-bottom: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-item label {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.filter-item select {
+  background: #0b1120;
+  color: var(--text-white);
+  border: 1px solid var(--border-subtle);
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+}
+
+.roulette-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.wheel-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.wheel-pointer {
+  width: 0;
+  height: 0;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-top: 18px solid var(--lime);
+  margin-bottom: -6px;
+  z-index: 10;
+}
+
+.wheel-frame {
+  position: relative;
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  border: 5px solid #1e293b;
+  overflow: hidden;
+  background: #060911;
+}
+
+.wheel-rotator {
+  width: 100%;
+  height: 100%;
+  transition: transform 2.8s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+}
+
+.wheel-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #0f172a;
+  border: 3px solid var(--lime);
+  color: var(--lime);
+  font-size: 16px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.spin-btn {
+  margin-top: 22px;
+  padding: 12px 26px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(90deg, #2dd4bf, #10b981, #84cc16);
+  color: #060911;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.spin-btn:hover {
+  opacity: 0.92;
+}
+
+.winner-card {
+  max-width: 390px;
+  width: 100%;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border: 2px solid var(--lime);
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.winner-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.winner-badge {
+  background: rgba(132, 204, 22, 0.15);
+  color: var(--lime);
+  border: 1px solid rgba(132, 204, 22, 0.4);
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.winner-price {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.winner-img-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #020617;
+  margin-bottom: 14px;
+}
+
+.winner-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.winner-card h2 {
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+}
+
+.winner-location {
+  color: #38bdf8;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.winner-desc {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  margin-bottom: 16px;
+}
+
+.winner-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-dark,
+.btn-lime-sm {
+  text-align: center;
+  text-decoration: none;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.btn-dark {
+  background: #1e293b;
+  color: #fff;
+}
+
+.btn-lime-sm {
+  background: var(--lime);
+  color: #060911;
+}
+
+@media (max-width: 780px) {
+  .roulette-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.gps-box {
+  margin-top: 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.gps-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.gps-sub {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.btn-gps {
+  background: var(--lime);
+  color: #060911;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-gps:hover {
+  opacity: 0.9;
+}
+
+.gps-msg {
+  color: #38bdf8;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.tabela-gps {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela-gps th,
+.tabela-gps td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tabela-gps th {
+  color: var(--lime);
+}
