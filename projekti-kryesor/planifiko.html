@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planifiko udhetimin</title>
+    <link rel="stylesheet" href="planifiko.css">
+</head>
+<body>
+    <header class="header">
+        <a href="" class="logo">SP<span>O</span>TLY</a>
+
+        <nav class="nav">
+            <a href="">Eksploro</a>
+            <a href="">Ruleta</a>
+            <a href="">Planifikuesi</a>
+            <a href="">Profili</a>
+            <a href="">Propozo</a>
+            <a href="">Rreth Nesh</a>
+        </nav>
+
+        <main class="kutia">
+            <section class="k1">           
+                <span class="badge">Planifikuesi i menÇur i udhëtimit</span>           
+                <h1>Planifiko Daljen me Buxhet të Personalizuar</h1>    
+                <p>Krijo itinerarin e plotë për një pasdite apo ditë të tërë në Kosovë me kalkulim të saktë të shpenzimeve në Euro (€) dhe këshilla nga vendasit.</p>
+            </section>
+
+
+            <div class="plani">
+
+                <form id="forma" class="kartela">
+                    <h2>Vendos parametrat e udhëtimit</h2>
+                    <label for="qyteti">Qyteti</label>
+                    <select id="qyteti"></select>
+
+                    <div class="label-rreshti">
+                        <label for="buxheti">Buxheti total (€)</label>
+                        <span id="vleraBuxhetit" class="vlera-buxhetit">35 €</span>
+                    </div>
+                    <input type="range" id="buxheti" min="10" max="150" step="5" value="35">
+                    <div class="range-labels">
+                        <span>10 € (Ekonomik)</span>
+                        <span>150 € (Luks)</span>
+                    </div>
+
+                    <label for="kohezgjatja">Kohëzgjatja e daljes</label>
+                    <select id="kohezgjatja">
+                        <option value="kafe">Kafe pasdite (2-3 orë)</option>
+                        <option value="gjysme">Gjysmë dite</option>
+                        <option value="plot">Ditë e plotë</option>
+                        <option value="mbremje">Mbrëmje</option>
+                    </select>
+
+                    <label for="njerezit">Me kë po del?</label>
+                    <select id="njerezit">
+                        <option value="solo">Solo/Vetëm</option>
+                        <option value="cift">Çift</option>
+                        <option value="shoke">Shoqëri (3-5 persona)</option>
+                        <option value="familje">Me familje</option>
+                    </select>
+
+                    <label for="notes">Preferenca shtesë</label>
+                    <textarea id="notes" rows="3" maxlength="200" placeholder="p.sh. tarracë me diell, vend i qetë..."></textarea>
+
+                    <button type="submit" class="butoni-kryesor">Krijo itinerarin e personalizuar</button>
+                </form>
+
+
+                <section id="keshillat" class="kartela">
+                    <h2>Këshilla për daljen</h2>
+
+                    <article class="keshill">
+                        <h3>Parkingu</h3>
+                        <p>Në Prishtinë përdorni zonën e Prishtina Parking me SMS për të shmangur gjobat. Në Prizren rekomandohet parkimi pranë Lumbardhit për akses të lehtë në Shadërvan.</p>
+                    </article>
+
+                    <article class="keshill">                   
+                        <h3>Ora e artë për foto (Golden hour)</h3>
+                        <p>Perëndimi i diellit mbi Kalana e Prizrenit apo në Rooftop në Prishtinë kapet më së miri 45 minuta para perëndimit të diellit.</p>
+                    </article>
+
+                    <article class="keshill">
+                        <h3>Rezervimi gjatë fundjavës</h3>
+                        <p>Për restorantet e njohura në Rugovë, Brezovicë apo Soma në Prishtinë, rezervoni të paktën 1 ditë përpara gjatë ditëve të premte deri të dielë.</p>
+                    </article>
+
+                    <p class="hint">Shtyp butonin "Krijo itenerarin e personalizuar" për planin tuaj!</p>
+                </section>
+
+
+                <section id="rezultati" class="kartela" hidden>
+                    <div class="rezultati-header">
+                        <div>
+                            <span class="titull-mini">Itinerari i propozuar</span>
+                            <h2 id="rezultati-titulli"></h2>
+                        </div>
+                        <button type="button" id="kopjo-butoni" class="butoni-mini">Kopjo planin</button>
+                    </div>
+
+                    <ol id="stops" class="stops"></ol>
+
+                    <p id="total" class="total"></p>
+                    <p id="mesazh" class="mesazh"></p>
+                    <p id="userNotes" class="mesazh"></p>
+                </section>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy 2026, Spotly Kosovo</p>
+        </footer>
+    </header>
+    <script src="planifiko.js"></script>
+</body>
+</html>
