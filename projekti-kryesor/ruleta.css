@@ -205,11 +205,6 @@
   color: #060911;
 }
 
-@media (max-width: 780px) {
-  .roulette-grid {
-    grid-template-columns: 1fr;
-  }
-}
 .gps-box {
   margin-top: 32px;
   background: var(--bg-card);
@@ -267,4 +262,38 @@
 
 .tabela-gps th {
   color: var(--lime);
+}
+
+@media (max-width: 780px) {
+  .roulette-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .pill {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+
+  .filter-panel {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .gps-box {
+    padding: 16px;
+    overflow-x: auto;
+  }
+
+  .tabela-gps th,
+  .tabela-gps td {
+    padding: 8px;
+    font-size: 0.85rem;
+  }
 }
