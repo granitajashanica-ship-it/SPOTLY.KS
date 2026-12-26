@@ -7,22 +7,43 @@
     <link rel="stylesheet" href="planifiko.css">
 </head>
 <body>
-    <header class="header">
-        <a href="" class="logo">SP<span>O</span>TLY</a>
+    <header class="site-header">
+        <div class="container top-bar">
+            <a href="index.html" class="brand-logo">
+                <svg width="36" height="42" viewBox="0 0 44 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="spotlyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#10B981"/>
+                            <stop offset="100%" stop-color="#84CC16"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M28 8C28 5.5 25.5 4 22 4C17.5 4 14 7 14 11C14 15.5 20 17 25 19.5C30 22 34 25.5 34 31C34 37.5 26 43 22 46C18 43 10 37.5 10 31C10 27.5 12 24.5 15 23" stroke="url(#spotlyGrad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="22" cy="28" r="2.8" fill="url(#spotlyGrad)"/>
+                    <ellipse cx="22" cy="49" rx="11" ry="2.2" stroke="url(#spotlyGrad)" stroke-width="2"/>
+                </svg>
+                <span class="logo-text">SP<span class="lime-o">O</span>TLY</span>
+            </a>
 
-        <nav class="nav">
-            <a href="">Eksploro</a>
-            <a href="">Ruleta</a>
-            <a href="">Planifikuesi</a>
-            <a href="">Profili</a>
-            <a href="">Propozo</a>
-            <a href="">Rreth Nesh</a>
+            <div class="header-actions">
+                <a href="kycu.html" class="btn-login">Kyçu</a>
+            </div>
+        </div>
+
+        <nav class="pill-nav">
+            <div class="container nav-pills">
+                <a href="index.html" class="pill">Eksploro</a>
+                <a href="ruleta.html" class="pill">Ruleta</a>
+                <a href="planifiko.html" class="pill active">Planifikuesi</a>
+                <a href="profili.html" class="pill">Profili</a>
+                <a href="propozo.html" class="pill">Propozo</a>
+                <a href="about.html" class="pill">Rreth Nesh</a>
+            </div>
         </nav>
     </header>
 
         <main class="kutia">
             <section class="kartela k1">           
-                <span class="badge">Planifikuesi i menÇur i udhëtimit</span>           
+                <span class="badge">Planifikuesi i mençur i udhëtimit</span>           
                 <h1>Planifiko Daljen me Buxhet të Personalizuar</h1>    
                 <p>Krijo itinerarin e plotë për një pasdite apo ditë të tërë në Kosovë me kalkulim të saktë të shpenzimeve në Euro (€) dhe këshilla nga vendasit.</p>
             </section>
