@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPOTLY | Ruleta Surprizë</title>
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="ruleta.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container top-bar">
+        <a href="index.html" class="brand-logo">
+          <span class="logo-text">SP<span class="lime-o">O</span>TLY</span>
+        </a>
+        <div class="header-actions">
+          <a href="kycu.html" class="btn-login">Kyçu</a>
+        </div>
+      </div>
+
+      <nav class="pill-nav" aria-label="Navigimi kryesor">
+        <div class="container nav-pills">
+          <a href="index.html" class="pill">Eksploro</a>
+          <a href="ruleta.html" class="pill active">Ruleta Surprizë</a>
+          <a href="planifiko.html" class="pill">Planifikuesi</a>
+          <a href="profili.html" class="pill">Profili</a>
+          <a href="propozo.html" class="pill">Propozo</a>
+          <a href="rreth-nesh.html" class="pill">Rreth Nesh</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container ruleta-page">
+      <section class="filter-panel">
+        <div class="filter-item">
+          <label for="qyteti">Qyteti:</label>
+          <select id="qyteti">
+            <option value="te-gjitha">Të gjitha</option>
+            <option value="Ferizaj">Ferizaj</option>
+            <option value="Gjilan">Gjilan</option>
+            <option value="Prizren">Prizren</option>
+            <option value="Pejë">Pejë</option>
+            <option value="Prishtinë">Prishtinë</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="kategoria">Kategoria:</label>
+          <select id="kategoria">
+            <option value="te-gjitha">Të gjitha</option>
+            <option value="qytet">Qytete</option>
+            <option value="malore">Resorte Malore</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="roulette-grid">
+        <div class="wheel-side">
+          <div class="wheel-pointer"></div>
+          <div class="wheel-frame">
+            <div id="wheel-rotator" class="wheel-rotator">
+              <svg id="wheel-svg" viewBox="0 0 100 100" width="100%" height="100%"></svg>
+            </div>
+            <div class="wheel-center">◎</div>
+          </div>
+          <button id="btn-rrotullo" class="spin-btn" type="button">↻ Rrotullo Ruletën Tani</button>
+        </div>
+
+        <article class="winner-card">
+          <div class="winner-top">
+            <span class="winner-badge">VENDI I ZGJEDHUR SURPRIZË!</span>
+            <span id="res-cmimi" class="winner-price">8 - 20 €</span>
+          </div>
+
+          <div class="winner-img-wrap">
+            <img id="res-img" src="images/the-village-2-1.jpg" alt="Foto e vendit" />
+          </div>
+
+          <h2 id="res-emri">The Village</h2>
+          <p id="res-qyteti" class="winner-location">Ferizaj • Qendër Moderne</p>
+          <p id="res-pershkrimi" class="winner-desc">
+            Qendër moderne për kafe, ushqim dhe argëtim në Ferizaj.
+          </p>
+
+          <div class="winner-actions">
+            <a id="res-detaje" href="index.html" class="btn-dark">Shiko Detajet</a>
+            <a id="res-maps" href="https://maps.google.com/?q=Ferizaj" target="_blank" class="btn-lime-sm">Google Maps</a>
+          </div>
+        </article>
+      </section>
+      <section class="gps-box">
+  <div class="gps-header">
+    <div>
+      <h2>GPS "Near Me"</h2>
+      <p class="gps-sub">Gjej vendet më të afërta në kilometra nga lokacioni yt.</p>
+    </div>
+    <button id="btn-gps" class="btn-gps" type="button">Gjej afër meje</button>
+  </div>
+
+  <p id="gps-msg" class="gps-msg"></p>
+
+  <table class="tabela-gps">
+    <thead>
+      <tr>
+        <th>Vendi</th>
+        <th>Qyteti</th>
+        <th>Distanca</th>
+      </tr>
+    </thead>
+    <tbody id="tabela-trupi"></tbody>
+  </table>
+</section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <span id="viti">2026</span> SPOTLY — Zbulo vendet më të mira në Kosovë.</p>
+      </div>
+    </footer>
+
+    <script src="ruleta.js"></script>
+  </body>
+</html>
