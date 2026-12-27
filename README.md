@@ -42,17 +42,4 @@ Projekti është i ndarë në dy pjesë kryesore:
 
 ---
 
-## Menaxhimi i Projektit (GitHub)
-Projekti menaxhohet përmes praktikave të mira të Git dhe GitHub:
-* **Workflow:** Asnjë kod nuk bashkohet direkt në `main` pa kaluar përmes **Pull Request** dhe aprovimit nga Team Leader.
-* **Kanban Board (GitHub Projects):** Detyrat organizohen në fazat `To Do` -> `In Progress` -> `Review` -> `Done`.
-* **Shfletuesit e testuar:** Google Chrome, Microsoft Edge (dhe pajisje mobile/desktop).
 
----
-
-## Si të ekzekutohet projekti lokalisht
-
-### 1. Klonimi i repository-t
-```bash
-git clone [https://github.com/granitajashanica-ship-it/SPOTLY.KS.git](https://github.com/granitajashanica-ship-it/SPOTLY.KS.git)
-cd SPOTLY.KS
