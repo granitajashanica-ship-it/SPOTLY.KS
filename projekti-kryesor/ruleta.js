@@ -89,17 +89,16 @@ function rrotullo() {
 
   document.getElementById("wheel-rotator").style.transform = "rotate(" + kendi + "deg)";
 
-  setTimeout(function () {
-    var v = listaAktuale[index];
-    $("#res-img").attr("src", v.foto);
-    $("#res-emri").text(v.emri);
-    $("#res-cmimi").text(v.cmimi);
-    $("#res-qyteti").text(v.qyteti + " • " + (v.kategoria === "malore" ? "Resort Malor" : "Qytet"));
-    $("#res-pershkrimi").text(v.pershkrimi);
-    $("#res-maps").attr("href", v.maps);
-  }, 2800);
+ setTimeout(function () {
+  var v = listaAktuale[index];
+  $("#res-img").attr("src", v.img);
+  $("#res-emri").text(v.emri);
+  $("#res-cmimi").text(v.cmimi);
+  $("#res-qyteti").text(v.qyteti + " • " + (v.kategoria === "malore" ? "Resort Malor" : "Qytet"));
+  $("#res-pershkrimi").text(v.desc);
+  $("#res-maps").attr("href", v.maps);
+}, 2800);
 }
-
 $(document).ready(function () {
   $("#viti").text(new Date().getFullYear());
   vizatoRuleten();
