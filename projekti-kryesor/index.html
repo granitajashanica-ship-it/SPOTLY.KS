@@ -12,279 +12,6 @@
 
     <div id="spotlyToast" class="spotly-toast"></div>
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    const modal = document.createElement("div");
-
-    modal.id = "spotDetailsModal";
-    modal.className = "spot-details-modal";
-
-    modal.innerHTML = `
-        <div class="spot-modal-overlay"></div>
-
-        <div class="spot-modal-window">
-
-            <button class="spot-modal-close" type="button">
-                <span>✕</span> Mbyll
-            </button>
-
-            <div class="spot-modal-cover">
-                <img id="detailImage" src="" alt="">
-
-                <div class="spot-modal-cover-gradient"></div>
-
-                <div class="spot-modal-cover-info">
-                    <div class="spot-modal-badges">
-                        <span id="detailCity"></span>
-                        <span id="detailCategory"></span>
-                        <span class="detail-photo-badge">Foto-Spot</span>
-                    </div>
-
-                    <h2 id="detailName"></h2>
-                </div>
-            </div>
-
-            <div class="spot-modal-content">
-
-                <div class="spot-modal-distance">
-
-                    <div class="detail-distance-item">
-                        <span>LARGËSIA NGA QENDRA</span>
-                        <strong id="detailDistance"></strong>
-                    </div>
-
-                    <div class="detail-distance-item">
-                        <span>KOHA ME MAKINË</span>
-                        <strong id="detailCar"></strong>
-                    </div>
-
-                    <div class="detail-distance-item">
-                        <span>KOHA NË KËMBË</span>
-                        <strong id="detailWalk"></strong>
-                    </div>
-
-                </div>
-
-                <div class="detail-section">
-                    <h3>PËRSHKRIMI I VENDIT</h3>
-                    <p id="detailDescription"></p>
-                </div>
-
-                <div class="detail-section">
-                    <h3>REKOMANDOHEN NGA VEÇORITË E VENDIT</h3>
-                    <div id="detailTags" class="detail-tags"></div>
-                </div>
-
-                <div class="detail-summary">
-
-                    <div>
-                        <span>ÇMIMI MESATAR PËR PERSON</span>
-                        <strong id="detailPrice"></strong>
-                    </div>
-
-                    <div>
-                        <span>VLERËSIMI I VIZITORËVE</span>
-                        <strong id="detailRating"></strong>
-                    </div>
-
-                </div>
-
-                <div class="detail-modal-actions">
-
-                    <a id="detailMaps"
-                       href="#"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        ↗ Hape në Google Maps
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-    `;
-
-    document.body.appendChild(modal);
-
-    const getText = (element, selector) => {
-        return element.querySelector(selector)?.textContent.trim()
-            || "Nuk është specifikuar";
-    };
-
-    document.addEventListener("click", function (event) {
-
-        const button = event.target.closest(".btn-card-dark");
-
-        if (!button) return;
-
-        const card = button.closest(".spot-card");
-
-        if (!card) return;
-
-        event.preventDefault();
-
-        const image = card.querySelector(".card-image-wrap img");
-        const map = card.querySelector(".btn-card-lime");
-
-        const city = getText(card, ".top-badges .badge-dark:not(.badge-cat)");
-        const category = getText(card, ".badge-cat");
-        const name = getText(card, ".spot-header h3");
-        const description = getText(card, ".spot-desc");
-        const distance = getText(card, ".dist-main");
-        const car = getText(card, ".dist-car");
-        const walk = getText(card, ".dist-walk");
-        const price = getText(card, ".price-tag");
-        const rating = getText(card, ".rating-pill");
-
-        const modalImage = document.getElementById("detailImage");
-
-        modalImage.src = image ? image.src : "";
-        modalImage.alt = image ? image.alt : name;
-
-        document.getElementById("detailCity").textContent = city;
-        document.getElementById("detailCategory").textContent = category;
-        document.getElementById("detailName").textContent = name;
-
-        document.getElementById("detailDistance").textContent = distance;
-        document.getElementById("detailCar").textContent = car;
-        document.getElementById("detailWalk").textContent = walk;
-
-        document.getElementById("detailDescription").textContent = description;
-
-        document.getElementById("detailPrice").textContent = price;
-        document.getElementById("detailRating").textContent = rating;
-
-        const tagsContainer = document.getElementById("detailTags");
-
-        tagsContainer.innerHTML = "";
-
-        card.querySelectorAll(".tags-row .mini-tag").forEach(function (tag) {
-
-            const newTag = document.createElement("span");
-
-            newTag.className = "detail-tag";
-            newTag.textContent = tag.textContent.trim();
-
-            tagsContainer.appendChild(newTag);
-
-        });
-
-        const mapsButton = document.getElementById("detailMaps");
-
-        if (map && map.href) {
-            mapsButton.href = map.href;
-            mapsButton.style.display = "flex";
-        } else {
-            mapsButton.style.display = "none";
-        }
-
-        modal.classList.add("show");
-
-        document.body.classList.add("modal-open");
-
-        document.querySelector(".spot-modal-window").scrollTop = 0;
-
-    });
-
-    function closeModal() {
-
-        modal.classList.remove("show");
-
-        document.body.classList.remove("modal-open");
-
-    }
-
-    modal.querySelector(".spot-modal-close").addEventListener("click", closeModal);
-
-    modal.querySelector(".spot-modal-overlay").addEventListener("click", closeModal);
-
-    document.addEventListener("keydown", function (event) {
-
-        if (event.key === "Escape") {
-            closeModal();
-        }
-
-    });
-
-    const getSavedSpots = () => JSON.parse(localStorage.getItem("savedSpots")) || [];
-    const saveSpots = (spots) => localStorage.setItem("savedSpots", JSON.stringify(spots));
-
-    let toastTimer;
-    function showToast(message) {
-        const $toast = $("#spotlyToast");
-        $toast.text(message).stop(true, true).fadeIn(200);
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-            $toast.fadeOut(300);
-        }, 2500);
-    }
-
-    const now = new Date();
-    const hour = now.getHours();
-    let greeting = " Mirëmbrëma";
-    if (hour >= 5 && hour < 12) {
-        greeting = "Mirëmëngjes";
-    } else if (hour >= 12 && hour < 18) {
-        greeting = "Mirëdita";
-    }
-
-    const formattedDate = now.toLocaleDateString("sq-AL", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-    });
-
-    const heroBadge = document.querySelector(".hero-badge");
-    if (heroBadge) {
-        const info = document.createElement("p");
-        info.className = "dynamic-greeting";
-        info.textContent = `${greeting}! • ${formattedDate}`;
-        heroBadge.insertAdjacentElement("afterend", info);
-    }
-
-    document.querySelectorAll(".spot-card").forEach(function (card) {
-        const name = card.querySelector(".spot-header h3")?.textContent.trim();
-        const btn = card.querySelector(".btn-save");
-        if (!name || !btn) return;
-
-        if (getSavedSpots().some(spot => spot.id === name)) {
-            btn.classList.add("saved");
-        }
-
-        btn.addEventListener("click", function (event) {
-            event.preventDefault();
-            event.stopPropagation();
-
-            let saved = getSavedSpots();
-            const exists = saved.some(spot => spot.id === name);
-
-            if (exists) {
-                saved = saved.filter(spot => spot.id !== name);
-                btn.classList.remove("saved");
-                showToast(`${name} u hoq nga Të Ruajturat`);
-            } else {
-                saved.push({
-                    id: name,
-                    html: card.outerHTML
-                });
-                btn.classList.add("saved");
-                showToast(`${name} u ruajt te Të Ruajturat!`);
-            }
-
-            saveSpots(saved);
-        });
-    });
-
-    $(".spot-card").hide().each(function (index) {
-        $(this).delay(index * 60).fadeIn(350);
-    });
-
-});
-</script>
-
     <header class="site-header">
         <div class="container top-bar">
             <a href="index.html" class="brand-logo">
@@ -312,12 +39,29 @@ document.addEventListener("DOMContentLoaded", function () {
                 <a href="index.html" class="pill active">Eksploro</a>
                 <a href="ruleta.html" class="pill">Ruleta</a>
                 <a href="planifiko.html" class="pill">Planifikuesi</a>
-                <a href="profili.html" class="pill">Profili</a>
                 <a href="propozo.html" class="pill">Propozo</a>
                 <a href="rreth-nesh.html" class="pill">Rreth Nesh</a>
             </div>
         </nav>
     </header>
+
+    <section class="container">
+        <div class="hero-card">
+            <span class="hero-badge">KËRKUESI I VENDEVE NË KOSOVË</span>
+            <h1 class="hero-title">
+                <span class="title-left">Ku po dalim sot në</span>
+                <span class="title-right">Kosovë?</span>
+            </h1>
+            <p class="hero-subtitle">
+                Zbuloni kafenetë më ikonike, restorantet tradicionale, pamjet panoramike dhe perlat e fshehura me distancë reale, meny speciale dhe orientim me Google Maps.
+            </p>
+            <div class="hero-buttons">
+                <a href="ruleta.html" class="btn-lime">Gjej Vende Afër Meje</a>
+                <a href="ruleta.html" class="btn-dark">Rrotullo Ruletën Surprizë</a>
+                <a href="planifiko.html" class="btn-dark">Planifiko Udhëtimin (Buxheti)</a>
+            </div>
+        </div>
+    </section>
 
     <main>
         <section id="filtra-placeholder" class="container search-section">
@@ -341,13 +85,27 @@ document.addEventListener("DOMContentLoaded", function () {
                         <option value="peje">Pejë</option>
                         <option value="gjakove">Gjakovë</option>
                         <option value="mitrovice">Mitrovicë</option>
+                        <option value="ferizaj">Ferizaj</option>
+                        <option value="brezovice">Brezovicë</option>
+                        <option value="suhareke">Suharekë</option>
+                        <option value="rahovec">Rahovec</option>
+                        <option value="kacanik">Kaçanik</option>
+                        <option value="rugove">Rugovë</option>
+                        <option value="istog">Istog</option>
+                        <option value="fushe-kosove">Fushë Kosovë</option>
+                        <option value="decan">Deçan</option>
+                        <option value="drenas">Drenas</option>
+                        <option value="vushtrri">Vushtrri</option>
+                        <option value="podujeve">Podujevë</option>
+                        <option value="kline">Klinë</option>
+                        <option value="gjilan">Gjilan</option>
                     </select>
 
                     <select id="filter-category" class="filter-select" aria-label="Filtro sipas kategorisë">
                         <option value="">Të gjitha kategoritë</option>
-                        <option value="park & natyre">Park &amp; Natyrë</option>
-                        <option value="kafe & lounge">Kafe &amp; Lounge</option>
-                        <option value="restaurant & lounge">Restaurant &amp; Lounge</option>
+                        <option value="park & natyre">Park & Natyrë</option>
+                        <option value="kafe & lounge">Kafe & Lounge</option>
+                        <option value="restaurant & lounge">Restaurant & Lounge</option>
                     </select>
 
                     <select id="filter-price" class="filter-select" aria-label="Filtro sipas buxhetit">
@@ -363,24 +121,426 @@ document.addEventListener("DOMContentLoaded", function () {
                 <p id="results-count" class="results-count">Duke shfaqur 4 vende</p>
             </div>
         </section>
-
-        <section class="container">
-            <div class="hero-card">
-                <span class="hero-badge">KËRKUESI I VENDEVE NË KOSOVË</span>
-                <h1 class="hero-title">
-                    <span class="title-left">Ku po dalim sot në</span>
-                    <span class="title-right">Kosovë?</span>
-                </h1>
-                <p class="hero-subtitle">
-                    Zbuloni kafenetë më ikonike, restorantet tradicionale, pamjet panoramike dhe perlat e fshehura me distancë reale, meny speciale dhe orientim me Google Maps.
-                </p>
-                <div class="hero-buttons">
-                    <a href="ruleta.html" class="btn-lime">Gjej Vende Afër Meje</a>
-                    <a href="ruleta.html" class="btn-dark">Rrotullo Ruletën Surprizë</a>
-                    <a href="planifiko.html" class="btn-dark">Planifiko Udhëtimin (Buxheti)</a>
-                </div>
+           <section id="krahasimi-qyteteve" class="container compare-section">
+            <div class="section-heading">
+                <span class="hero-badge">KRAHASIM I SHPEJTË</span>
+                <h2>Tabela krahasuese e qyteteve</h2>
+                <p>Krahasoni qytetet kryesore të Kosovës sipas llojit të përvojës, buxhetit mesatar dhe kohës më të mirë për vizitë.</p>
+            </div>
+        <section class="compare-section container">
+            <div class="table-wrap">
+                <table class="cities-table">
+                    <thead>
+                        <tr>
+                            <th>Qyteti</th>
+                            <th>Vendi më i njohur</th>
+                            <th>Kategoria</th>
+                            <th>Buxheti mesatar</th>
+                            <th>Koha ideale</th>
+                            <th>Vlerësimi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Prishtinë</strong></td>
+                            <td>Parku i Gërmisë / Soma Book Station</td>
+                            <td>Natyrë & Kafe</td>
+                            <td>Falas – 15 €</td>
+                            <td>Gjithë vitin</td>
+                            <td>⭐ 4.7</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lipjan</strong></td>
+                            <td>Menam Restaurant</td>
+                            <td>Restaurant & Lounge</td>
+                            <td>5 – 14 €</td>
+                            <td>Pranverë – Vjeshtë</td>
+                            <td>⭐ 4.7</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pejë</strong></td>
+                            <td>Gryka e Rugovës</td>
+                            <td>Natyrë & Aventurë</td>
+                            <td>Falas – 12 €</td>
+                            <td>Pranverë – Verë</td>
+                            <td>⭐ 4.9</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gjakovë</strong></td>
+                            <td>Çarshia e Madhe</td>
+                            <td>Kulturë & Kafe</td>
+                            <td>3 – 10 €</td>
+                            <td>Pranverë – Vjeshtë</td>
+                            <td>⭐ 4.8</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mitrovicë</strong></td>
+                            <td>Liqeni i Ujmanit / Ura e Ibrit</td>
+                            <td>Natyrë & Histori</td>
+                            <td>Falas – 10 €</td>
+                            <td>Verë – Vjeshtë</td>
+                            <td>⭐ 4.6</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </section>
+    </main>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const modal = document.createElement("div");
+
+        modal.id = "spotDetailsModal";
+        modal.className = "spot-details-modal";
+
+        modal.innerHTML = `
+            <div class="spot-modal-overlay"></div>
+
+            <div class="spot-modal-window">
+
+                <button class="spot-modal-close" type="button">
+                    <span>✕</span> Mbyll
+                </button>
+
+                <div class="spot-modal-cover">
+                    <img id="detailImage" src="" alt="">
+
+                    <div class="spot-modal-cover-gradient"></div>
+
+                    <div class="spot-modal-cover-info">
+                        <div class="spot-modal-badges">
+                            <span id="detailCity"></span>
+                            <span id="detailCategory"></span>
+                            <span class="detail-photo-badge">Foto-Spot</span>
+                        </div>
+
+                        <h2 id="detailName"></h2>
+                    </div>
+                </div>
+
+                <div class="spot-modal-content">
+
+                    <div class="spot-modal-distance">
+
+                        <div class="detail-distance-item">
+                            <span>LARGËSIA NGA QENDRA</span>
+                            <strong id="detailDistance"></strong>
+                        </div>
+
+                        <div class="detail-distance-item">
+                            <span>KOHA ME MAKINË</span>
+                            <strong id="detailCar"></strong>
+                        </div>
+
+                        <div class="detail-distance-item">
+                            <span>KOHA NË KËMBË</span>
+                            <strong id="detailWalk"></strong>
+                        </div>
+
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>PËRSHKRIMI I VENDIT</h3>
+                        <p id="detailDescription"></p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>REKOMANDOHEN NGA VEÇORITË E VENDIT</h3>
+                        <div id="detailTags" class="detail-tags"></div>
+                    </div>
+
+                    <div class="detail-summary">
+
+                        <div>
+                            <span>ÇMIMI MESATAR PËR PERSON</span>
+                            <strong id="detailPrice"></strong>
+                        </div>
+
+                        <div>
+                            <span>VLERËSIMI I VIZITORËVE</span>
+                            <strong id="detailRating"></strong>
+                        </div>
+
+                    </div>
+
+                    <div class="detail-modal-actions">
+
+                        <a id="detailMaps"
+                           href="#"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            ↗ Hape në Google Maps
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        `;
+
+        document.body.appendChild(modal);
+
+        const getText = (element, selector) => {
+            return element.querySelector(selector)?.textContent.trim()
+                || "Nuk është specifikuar";
+        };
+
+        document.addEventListener("click", function (event) {
+
+            const button = event.target.closest(".btn-card-dark");
+
+            if (!button) return;
+
+            const card = button.closest(".spot-card");
+
+            if (!card) return;
+
+            event.preventDefault();
+
+            const image = card.querySelector(".card-image-wrap img");
+            const map = card.querySelector(".btn-card-lime");
+
+            const city = getText(card, ".top-badges .badge-dark:not(.badge-cat)");
+            const category = getText(card, ".badge-cat");
+            const name = getText(card, ".spot-header h3");
+            const description = getText(card, ".spot-desc");
+            const distance = getText(card, ".dist-main");
+            const car = getText(card, ".dist-car");
+            const walk = getText(card, ".dist-walk");
+            const price = getText(card, ".price-tag");
+            const rating = getText(card, ".rating-pill");
+
+            const modalImage = document.getElementById("detailImage");
+
+            modalImage.src = image ? image.src : "";
+            modalImage.alt = image ? image.alt : name;
+
+            document.getElementById("detailCity").textContent = city;
+            document.getElementById("detailCategory").textContent = category;
+            document.getElementById("detailName").textContent = name;
+
+            document.getElementById("detailDistance").textContent = distance;
+            document.getElementById("detailCar").textContent = car;
+            document.getElementById("detailWalk").textContent = walk;
+
+            document.getElementById("detailDescription").textContent = description;
+
+            document.getElementById("detailPrice").textContent = price;
+            document.getElementById("detailRating").textContent = rating;
+
+            const tagsContainer = document.getElementById("detailTags");
+
+            tagsContainer.innerHTML = "";
+
+            card.querySelectorAll(".tags-row .mini-tag").forEach(function (tag) {
+
+                const newTag = document.createElement("span");
+
+                newTag.className = "detail-tag";
+                newTag.textContent = tag.textContent.trim();
+
+                tagsContainer.appendChild(newTag);
+
+            });
+
+            const mapsButton = document.getElementById("detailMaps");
+
+            if (map && map.href) {
+                mapsButton.href = map.href;
+                mapsButton.style.display = "flex";
+            } else {
+                mapsButton.style.display = "none";
+            }
+
+            modal.classList.add("show");
+
+            document.body.classList.add("modal-open");
+
+            document.querySelector(".spot-modal-window").scrollTop = 0;
+
+        });
+
+        function closeModal() {
+
+            modal.classList.remove("show");
+
+            document.body.classList.remove("modal-open");
+
+        }
+
+        modal.querySelector(".spot-modal-close").addEventListener("click", closeModal);
+
+        modal.querySelector(".spot-modal-overlay").addEventListener("click", closeModal);
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                closeModal();
+            }
+
+        });
+
+        const getSavedSpots = () => JSON.parse(localStorage.getItem("savedSpots")) || [];
+        const saveSpots = (spots) => localStorage.setItem("savedSpots", JSON.stringify(spots));
+
+        let toastTimer;
+        function showToast(message) {
+            const $toast = $("#spotlyToast");
+            $toast.text(message).stop(true, true).fadeIn(200);
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                $toast.fadeOut(300);
+            }, 2500);
+        }
+
+        const now = new Date();
+        const hour = now.getHours();
+        let greeting = "Mirëmbrëma";
+        if (hour >= 5 && hour < 12) {
+            greeting = "Mirëmëngjes";
+        } else if (hour >= 12 && hour < 18) {
+            greeting = "Mirëdita";
+        }
+
+        const formattedDate = now.toLocaleDateString("sq-AL", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+
+        const heroBadge = document.querySelector(".hero-badge");
+        if (heroBadge) {
+            const info = document.createElement("p");
+            info.className = "dynamic-greeting";
+            info.textContent = `${greeting}! • ${formattedDate}`;
+            heroBadge.insertAdjacentElement("afterend", info);
+        }
+
+        document.querySelectorAll(".spot-card").forEach(function (card) {
+            const name = card.querySelector(".spot-header h3")?.textContent.trim();
+            const btn = card.querySelector(".btn-save");
+            if (!name || !btn) return;
+
+            if (getSavedSpots().some(spot => spot.id === name)) {
+                btn.classList.add("saved");
+            }
+
+            btn.addEventListener("click", function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                let saved = getSavedSpots();
+                const exists = saved.some(spot => spot.id === name);
+
+                if (exists) {
+                    saved = saved.filter(spot => spot.id !== name);
+                    btn.classList.remove("saved");
+                    showToast(`${name} u hoq nga Të Ruajturat`);
+                } else {
+                    saved.push({
+                        id: name,
+                        html: card.outerHTML
+                    });
+                    btn.classList.add("saved");
+                    showToast(`${name} u ruajt te Të Ruajturat!`);
+                }
+
+                saveSpots(saved);
+            });
+        });
+
+        $(".spot-card").hide().each(function (index) {
+            $(this).delay(index * 60).fadeIn(350);
+        });
+
+    });
+    </script>
+
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById('search-input');
+    const citySelect = document.getElementById('filter-city');
+    const categorySelect = document.getElementById('filter-category');
+    const priceSelect = document.getElementById('filter-price');
+    const resetBtn = document.getElementById('reset-filters');
+    const resultsCount = document.getElementById('results-count');
+
+    function normalizeText(text) {
+        return (text || '')
+            .toLowerCase()
+            .replace(/ë/g, 'e')
+            .replace(/ç/g, 'c')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function filterPlaces() {
+        const cards = Array.from(document.querySelectorAll('.spot-card'));
+        const query = normalizeText(searchInput.value);
+        const selectedCity = normalizeText(citySelect.value);
+        const selectedCat = normalizeText(categorySelect.value);
+        const selectedPrice = priceSelect.value;
+
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const cardText = normalizeText(card.textContent);
+            const cityEl = card.querySelector('.top-badges .badge-dark:not(.badge-cat)');
+            const catEl = card.querySelector('.badge-cat');
+            const priceEl = card.querySelector('.price-tag');
+
+            const cardCity = normalizeText(cityEl ? cityEl.textContent : '');
+            const cardCat = normalizeText(catEl ? catEl.textContent : '');
+            const cardPriceText = normalizeText(priceEl ? priceEl.textContent : '');
+
+            const matchesQuery = !query || cardText.includes(query);
+            const matchesCity = !selectedCity || cardCity.includes(selectedCity);
+            const matchesCat = !selectedCat || cardCat.includes(selectedCat);
+
+            let matchesPrice = true;
+            if (selectedPrice === 'falas') {
+                matchesPrice = cardPriceText.includes('falas');
+            } else if (selectedPrice === 'low') {
+                const nums = cardPriceText.match(/\d+/g);
+                matchesPrice = cardPriceText.includes('falas') || (nums && parseInt(nums[0], 10) <= 10);
+            } else if (selectedPrice === 'mid') {
+                const nums = cardPriceText.match(/\d+/g);
+                matchesPrice = nums && parseInt(nums[nums.length - 1], 10) >= 10;
+            }
+
+            const isVisible = matchesQuery && matchesCity && matchesCat && matchesPrice;
+            card.style.display = isVisible ? 'flex' : 'none';
+            if (isVisible) visibleCount++;
+        });
+
+        resultsCount.textContent = visibleCount === 1
+            ? 'Duke shfaqur 1 vend'
+            : `Duke shfaqur ${visibleCount} vende`;
+    }
+
+    searchInput.addEventListener('input', filterPlaces);
+    citySelect.addEventListener('change', filterPlaces);
+    categorySelect.addEventListener('change', filterPlaces);
+    priceSelect.addEventListener('change', filterPlaces);
+
+    resetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        citySelect.value = '';
+        categorySelect.value = '';
+        priceSelect.value = '';
+        filterPlaces();
+    });
+
+    filterPlaces();
+});
+</script>
+</div>
 
         <section id="vendet" class="container places-section">
             <div class="places-grid">
@@ -829,26 +989,26 @@ document.addEventListener("DOMContentLoaded", function () {
                     </div>
                 </article>
 
-                   <article class="spot-card">
-                   <div class="card-image-wrap">
-                   <img src="images/restorantmarash.jpg" alt="Restorant Marash në Prizren">
+                  <article class="spot-card">
+    <div class="card-image-wrap">
+        <img src="images/restorantmarash.jpg" alt="Restorant Marash në Prizren">
 
-                   <div class="top-badges">
-                   <span class="badge-dark">
-                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                    Prizren
-                   </span>
-                   <span class="badge-dark badge-cat">Restorant Tradicional & Mesdhetar</span>
-                   </div>
+        <div class="top-badges">
+            <span class="badge-dark">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Prizren
+            </span>
+            <span class="badge-dark badge-cat">Restorant Tradicional & Mesdhetar</span>
+        </div>
 
-                  <div class="top-right-badges">
-                  <span class="badge-lime">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
-                   FOTO-SPOT
-                   </span>
-                 <button class="btn-save" aria-label="Ruaj">
-                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"/></svg>
-                   </button>
+        <div class="top-right-badges">
+            <span class="badge-lime">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
+                FOTO-SPOT
+            </span>
+            <button class="btn-save" aria-label="Ruaj">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16Z"/></svg>
+            </button>
         </div>
 
         <span class="rating-pill">
@@ -882,150 +1042,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     7 min në këmbë
                 </span>
             </div>
-        </section>
-        <section id="krahasimi-qyteteve" class="container compare-section">
-            <div class="section-heading">
-                <span class="hero-badge">KRAHASIM I SHPEJTË</span>
-                <h2>Tabela krahasuese e qyteteve</h2>
-                <p>Krahasoni qytetet kryesore të Kosovës sipas llojit të përvojës, buxhetit mesatar dhe kohës më të mirë për vizitë.</p>
-            </div>
-
-            <div class="table-wrap">
-                <table class="cities-table">
-                    <thead>
-                        <tr>
-                            <th>Qyteti</th>
-                            <th>Vendi më i njohur</th>
-                            <th>Kategoria</th>
-                            <th>Buxheti mesatar</th>
-                            <th>Koha ideale</th>
-                            <th>Vlerësimi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Prishtinë</strong></td>
-                            <td>Parku i Gërmisë / Soma Book Station</td>
-                            <td>Natyrë &amp; Kafe</td>
-                            <td>Falas – 15 €</td>
-                            <td>Gjithë vitin</td>
-                            <td>⭐ 4.7</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Lipjan</strong></td>
-                            <td>Menam Restaurant</td>
-                            <td>Restaurant &amp; Lounge</td>
-                            <td>5 – 14 €</td>
-                            <td>Pranverë – Vjeshtë</td>
-                            <td>⭐ 4.7</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Pejë</strong></td>
-                            <td>Gryka e Rugovës</td>
-                            <td>Natyrë &amp; Aventurë</td>
-                            <td>Falas – 12 €</td>
-                            <td>Pranverë – Verë</td>
-                            <td>⭐ 4.9</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Gjakovë</strong></td>
-                            <td>Çarshia e Madhe</td>
-                            <td>Kulturë &amp; Kafe</td>
-                            <td>3 – 10 €</td>
-                            <td>Pranverë – Vjeshtë</td>
-                            <td>⭐ 4.8</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Mitrovicë</strong></td>
-                            <td>Liqeni i Ujmanit / Ura e Ibrit</td>
-                            <td>Natyrë &amp; Histori</td>
-                            <td>Falas – 10 €</td>
-                            <td>Verë – Vjeshtë</td>
-                            <td>⭐ 4.6</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-    </main>
-<script>
-        (function () {
-            const searchInput = document.getElementById('search-input');
-            const citySelect = document.getElementById('filter-city');
-            const categorySelect = document.getElementById('filter-category');
-            const priceSelect = document.getElementById('filter-price');
-            const resetBtn = document.getElementById('reset-filters');
-            const resultsCount = document.getElementById('results-count');
-            const cards = Array.from(document.querySelectorAll('.spot-card'));
-
-            // Funksion që heq dallimin mes ë/e, ç/c dhe shkronjave të mëdha/vogla
-            function normalizeText(text) {
-                return (text || '')
-                    .toLowerCase()
-                    .replace(/ë/g, 'e')
-                    .replace(/ç/g, 'c')
-                    .normalize('NFD')
-                    .replace(/[\u0300-\u036f]/g, '')
-                    .trim();
-            }
-
-            function filterPlaces() {
-                const query = normalizeText(searchInput.value);
-                const selectedCity = normalizeText(citySelect.value);
-                const selectedCat = normalizeText(categorySelect.value);
-                const selectedPrice = priceSelect.value;
-
-                let visibleCount = 0;
-
-                cards.forEach(card => {
-                    const cardText = normalizeText(card.textContent);
-                    const cityEl = card.querySelector('.top-badges .badge-dark:not(.badge-cat)');
-                    const catEl = card.querySelector('.badge-cat');
-                    const priceEl = card.querySelector('.price-tag');
-
-                    const cardCity = normalizeText(cityEl ? cityEl.textContent : '');
-                    const cardCat = normalizeText(catEl ? catEl.textContent : '');
-                    const cardPriceText = normalizeText(priceEl ? priceEl.textContent : '');
-
-                    const matchesQuery = !query || cardText.includes(query);
-                    const matchesCity = !selectedCity || cardCity.includes(selectedCity);
-                    const matchesCat = !selectedCat || cardCat.includes(selectedCat);
-
-                    let matchesPrice = true;
-                    if (selectedPrice === 'falas') {
-                        matchesPrice = cardPriceText.includes('falas');
-                    } else if (selectedPrice === 'low') {
-                        const nums = cardPriceText.match(/\d+/g);
-                        matchesPrice = cardPriceText.includes('falas') || (nums && parseInt(nums[0], 10) <= 10);
-                    } else if (selectedPrice === 'mid') {
-                        const nums = cardPriceText.match(/\d+/g);
-                        matchesPrice = nums && parseInt(nums[nums.length - 1], 10) >= 10;
-                    }
-
-                    const isVisible = matchesQuery && matchesCity && matchesCat && matchesPrice;
-                    card.style.display = isVisible ? '' : 'none';
-                    if (isVisible) visibleCount++;
-                });
-
-                resultsCount.textContent = visibleCount === 1
-                    ? 'Duke shfaqur 1 vend'
-                    : `Duke shfaqur ${visibleCount} vende`;
-            }
-
-            searchInput.addEventListener('input', filterPlaces);
-            citySelect.addEventListener('change', filterPlaces);
-            categorySelect.addEventListener('change', filterPlaces);
-            priceSelect.addEventListener('change', filterPlaces);
-
-            resetBtn.addEventListener('click', () => {
-                searchInput.value = '';
-                citySelect.value = '';
-                categorySelect.value = '';
-                priceSelect.value = '';
-                filterPlaces();
-            });
-        })();
-    </script>
         </div>
 
         <div class="tags-row">
