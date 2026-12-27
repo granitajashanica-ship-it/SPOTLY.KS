@@ -58,7 +58,7 @@
 
 .mission-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
   margin-top: 24px;
 }
@@ -99,7 +99,7 @@
 
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -178,6 +178,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   cursor: pointer;
   text-align: left;
 }
@@ -192,6 +193,7 @@
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--lime);
+  flex-shrink: 0;
   transition: transform 0.25s ease;
 }
 
@@ -208,7 +210,7 @@
 
 .forms-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -255,6 +257,7 @@
 .form-group input,
 .form-group select,
 .form-group textarea {
+  width: 100%;
   background: #0a0f18;
   color: var(--text-white);
   border: 1px solid var(--border-subtle);
@@ -349,7 +352,7 @@
 
 @media (max-width: 1024px) {
   .team-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -358,8 +361,68 @@
   .forms-grid {
     grid-template-columns: 1fr;
   }
+
   .team-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section {
+    padding: 28px 0;
+  }
+
+  .section-title {
+    font-size: 1.65rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+    gap: 8px;
+    padding-bottom: 4px;
+  }
+
+  .nav-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pill {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .page-hero {
+    width: calc(100% - 28px);
+    padding: 30px 18px;
+    margin: 18px auto;
+    border-radius: 18px;
+  }
+
+  .hero-content h1 {
+    font-size: 1.85rem;
+  }
+
+  .hero-content p {
+    font-size: 0.92rem;
+  }
+
+  .faq-question {
+    padding: 15px 16px;
+    font-size: 0.94rem;
+  }
+
+  .faq-answer {
+    padding: 0 16px 15px;
+    font-size: 0.88rem;
+  }
+
+  .textarea-meta {
+    flex-wrap: wrap;
   }
 }
 
@@ -368,19 +431,14 @@
   .form-row {
     grid-template-columns: 1fr;
   }
-  .page-hero {
-    padding: 32px 20px;
-  }
+
+  .mission-card,
   .form-card {
     padding: 22px 18px;
+    border-radius: 18px;
   }
 
-  .nav-pills {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem;
-  }
-  .page-hero h1 {
-    font-size: 2rem;
+  .team-card {
+    padding: 20px 14px;
   }
 }

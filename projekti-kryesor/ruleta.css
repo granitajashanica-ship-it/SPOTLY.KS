@@ -26,6 +26,7 @@
 .filter-item label {
   color: var(--text-muted);
   font-size: 0.9rem;
+  white-space: nowrap;
 }
 
 .filter-item select {
@@ -64,6 +65,7 @@
   position: relative;
   width: 270px;
   height: 270px;
+  max-width: 100%;
   border-radius: 50%;
   border: 5px solid #1e293b;
   overflow: hidden;
@@ -126,6 +128,7 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 12px;
+  gap: 8px;
 }
 
 .winner-badge {
@@ -136,12 +139,14 @@
   font-weight: 800;
   padding: 4px 9px;
   border-radius: 999px;
+  white-space: nowrap;
 }
 
 .winner-price {
   color: var(--text-muted);
   font-size: 0.8rem;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .winner-img-wrap {
@@ -211,6 +216,8 @@
   border: 1px solid var(--border-subtle);
   border-radius: 18px;
   padding: 24px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .gps-header {
@@ -235,6 +242,7 @@
   padding: 10px 20px;
   border-radius: 10px;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -251,6 +259,7 @@
 .tabela-gps {
   width: 100%;
   border-collapse: collapse;
+  min-width: 480px;
 }
 
 .tabela-gps th,
@@ -267,33 +276,89 @@
 @media (max-width: 780px) {
   .roulette-grid {
     grid-template-columns: 1fr;
-  }
-
-  .nav-pills {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-  }
-
-  .pill {
-    padding: 8px 14px;
-    font-size: 0.85rem;
+    gap: 28px;
   }
 
   .filter-panel {
     gap: 12px;
-    padding: 12px;
+    padding: 14px;
   }
 
   .gps-box {
     padding: 16px;
-    overflow-x: auto;
   }
 
   .tabela-gps th,
   .tabela-gps td {
-    padding: 8px;
+    padding: 10px 8px;
     font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .ruleta-page {
+    padding-top: 16px;
+    padding-bottom: 36px;
+  }
+
+  .nav-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+    gap: 8px;
+    padding-bottom: 4px;
+  }
+
+  .nav-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pill {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .filter-panel {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 24px;
+  }
+
+  .filter-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .filter-item select {
+    width: 100%;
+    padding: 10px 12px;
+  }
+
+  .wheel-frame {
+    width: 240px;
+    height: 240px;
+  }
+
+  .spin-btn {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .winner-card {
+    padding: 16px;
+  }
+
+  .gps-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-gps {
+    width: 100%;
+    text-align: center;
   }
 }
