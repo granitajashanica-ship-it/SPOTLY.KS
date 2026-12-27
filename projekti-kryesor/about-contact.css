@@ -374,11 +374,7 @@
   .form-card {
     padding: 22px 18px;
   }
-  .top-bar {
-    flex-direction: column;
-    gap: 1rem;
-    text-align: center;
-  }
+
   .nav-pills {
     flex-wrap: wrap;
     justify-content: center;
