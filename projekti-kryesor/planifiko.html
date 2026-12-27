@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planifiko udhetimin</title>
+    <link rel="stylesheet" href="planifiko.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container top-bar">
+            <a href="index.html" class="brand-logo">
+                <svg width="36" height="42" viewBox="0 0 44 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="spotlyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#10B981"/>
+                            <stop offset="100%" stop-color="#84CC16"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M28 8C28 5.5 25.5 4 22 4C17.5 4 14 7 14 11C14 15.5 20 17 25 19.5C30 22 34 25.5 34 31C34 37.5 26 43 22 46C18 43 10 37.5 10 31C10 27.5 12 24.5 15 23" stroke="url(#spotlyGrad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="22" cy="28" r="2.8" fill="url(#spotlyGrad)"/>
+                    <ellipse cx="22" cy="49" rx="11" ry="2.2" stroke="url(#spotlyGrad)" stroke-width="2"/>
+                </svg>
+                <span class="logo-text">SP<span class="lime-o">O</span>TLY</span>
+            </a>
+
+            <div class="header-actions">
+                <a href="kycu.html" class="btn-login">Kyçu</a>
+            </div>
+        </div>
+
+        <nav class="pill-nav">
+            <div class="container nav-pills">
+                <a href="index.html" class="pill">Eksploro</a>
+                <a href="ruleta.html" class="pill">Ruleta</a>
+                <a href="planifiko.html" class="pill active">Planifikuesi</a>
+                <a href="profili.html" class="pill">Profili</a>
+                <a href="propozo.html" class="pill">Propozo</a>
+                <a href="about.html" class="pill">Rreth Nesh</a>
+            </div>
+        </nav>
+    </header>
+
+        <main class="kutia">
+            <section class="kartela k1">           
+                <span class="badge">Planifikuesi i mençur i udhëtimit</span>           
+                <h1>Planifiko Daljen me Buxhet të Personalizuar</h1>    
+                <p>Krijo itinerarin e plotë për një pasdite apo ditë të tërë në Kosovë me kalkulim të saktë të shpenzimeve në Euro (€) dhe këshilla nga vendasit.</p>
+            </section>
+
+
+            <div class="plani">
+
+                <form id="forma" class="kartela">
+                    <h2>Vendos parametrat e udhëtimit</h2>
+                    <label for="qyteti">Qyteti</label>
+                    <select id="qyteti"></select>
+
+                    <div class="label-rreshti">
+                        <label for="buxheti">Buxheti total (€)</label>
+                        <span id="vleraBuxhetit" class="vlera-buxhetit">35 €</span>
+                    </div>
+                    <input type="range" id="buxheti" min="10" max="150" step="5" value="35">
+                    <div class="range-labels">
+                        <span>10 € (Ekonomik)</span>
+                        <span>150 € (Luks)</span>
+                    </div>
+
+                    <label for="kohezgjatja">Kohëzgjatja e daljes</label>
+                    <select id="kohezgjatja">
+                        <option value="kafe">Kafe pasdite (2-3 orë)</option>
+                        <option value="gjysme">Gjysmë dite</option>
+                        <option value="plot">Ditë e plotë</option>
+                        <option value="mbremje">Mbrëmje</option>
+                    </select>
+
+                    <label for="njerezit">Me kë po del?</label>
+                    <select id="njerezit">
+                        <option value="solo">Solo/Vetëm</option>
+                        <option value="cift">Çift</option>
+                        <option value="shoke">Shoqëri (3-5 persona)</option>
+                        <option value="familje">Me familje</option>
+                    </select>
+
+                    <label for="notes">Preferenca shtesë</label>
+                    <textarea id="notes" rows="3" maxlength="200" placeholder="p.sh. tarracë me diell, vend i qetë..."></textarea>
+
+                    <button type="submit" class="butoni-kryesor">Krijo itinerarin e personalizuar</button>
+                </form>
+
+
+                <section id="keshillat" class="kartela">
+                    <h2>Këshilla për daljen</h2>
+
+                    <article class="keshill">
+                        <h3>Parkingu</h3>
+                        <p>Në Prishtinë përdorni zonën e Prishtina Parking me SMS për të shmangur gjobat. Në Prizren rekomandohet parkimi pranë Lumbardhit për akses të lehtë në Shadërvan.</p>
+                    </article>
+
+                    <article class="keshill">                   
+                        <h3>Ora e artë për foto (Golden hour)</h3>
+                        <p>Perëndimi i diellit mbi Kalana e Prizrenit apo në Rooftop në Prishtinë kapet më së miri 45 minuta para perëndimit të diellit.</p>
+                    </article>
+
+                    <article class="keshill">
+                        <h3>Rezervimi gjatë fundjavës</h3>
+                        <p>Për restorantet e njohura në Rugovë, Brezovicë apo Soma në Prishtinë, rezervoni të paktën 1 ditë përpara gjatë ditëve të premte deri të dielë.</p>
+                    </article>
+
+                    <p class="hint">Shtyp butonin "Krijo itenerarin e personalizuar" për planin tuaj!</p>
+                </section>
+
+
+                <section id="rezultati" class="kartela" hidden>
+                    <div class="rezultati-header">
+                        <div>
+                            <span class="titull-mini">Itinerari i propozuar</span>
+                            <h2 id="rezultati-titulli"></h2>
+                        </div>
+                        <button type="button" id="kopjo-butoni" class="butoni-mini">Kopjo planin</button>
+                    </div>
+
+                    <ol id="stops" class="stops"></ol>
+
+                    <p id="total" class="total"></p>
+                    <p id="mesazh" class="mesazh"></p>
+                    <p id="userNotes" class="mesazh"></p>
+                </section>
+            </div>
+        </main>
+
+        <footer class="footer">
+           <p>© <span id="viti">2026</span> SPOTLY — Zbulo vendet më të mira në Kosovë.</p>
+        </footer>
+    <script src="planifiko.js"></script>
+</body>
+</html>

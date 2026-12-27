@@ -1,0 +1,86 @@
+.profili {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.profili h1 {
+  font-size: 30px;
+  overflow-wrap: anywhere;
+}
+
+.avatari {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 88px;
+  height: 88px;
+  background: #84cc16;
+  color: #070b14;
+  border-radius: 50%;
+  font-size: 38px;
+  font-weight: 700;
+}
+
+.qyteti-profilit {
+  color: #a3e635;
+  font-weight: 600;
+}
+
+.bio {
+  color: #9aa8bd;
+  overflow-wrap: anywhere;
+}
+
+input[type="text"] {
+  width: 100%;
+  background: #070b14;
+  color: white;
+  border: 1px solid #2a364a;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: #84cc16;
+}
+
+#mesazhi {
+  text-align: center;
+  margin-top: 12px;
+}
+
+.forma-vendit {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.lista-vendeve {
+  list-style: none;
+}
+
+.vendi {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #070b14;
+  border: 1px solid #222e44;
+  border-radius: 16px;
+  padding: 12px 16px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+  .profili {
+    flex-direction: column;
+    text-align: center;
+  }
+}

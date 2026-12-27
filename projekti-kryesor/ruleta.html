@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPOTLY | Ruleta Surprizë</title>
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="ruleta.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container top-bar">
+        <a href="index.html" class="brand-logo">
+          <svg width="36" height="42" viewBox="0 0 44 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="spotlyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#10B981" />
+                <stop offset="100%" stop-color="#84CC16" />
+              </linearGradient>
+            </defs>
+            <path d="M28 8C28 5.5 25.5 4 22 4C17.5 4 14 7 14 11C14 15.5 20 17 25 19.5C30 22 34 25.5 34 31C34 37.5 26 43 22 46C18 43 10 37.5 10 31C10 27.5 12 24.5 15 23" stroke="url(#spotlyGrad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="22" cy="28" r="2.8" fill="url(#spotlyGrad)" />
+            <ellipse cx="22" cy="49" rx="11" ry="2.2" stroke="url(#spotlyGrad)" stroke-width="2" />
+          </svg>
+          <span class="logo-text">SP<span class="lime-o">O</span>TLY</span>
+        </a>
+        <div class="header-actions">
+          <a href="kycu.html" class="btn-login">Kyçu</a>
+        </div>
+      </div>
+
+      <nav class="pill-nav" aria-label="Navigimi kryesor">
+        <div class="container nav-pills">
+          <a href="index.html" class="pill">Eksploro</a>
+          <a href="ruleta.html" class="pill active">Ruleta Surprizë</a>
+          <a href="planifiko.html" class="pill">Planifikuesi</a>
+          <a href="profili.html" class="pill">Profili</a>
+          <a href="propozo.html" class="pill">Propozo</a>
+          <a href="rreth-nesh.html" class="pill">Rreth Nesh</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container ruleta-page">
+      <section class="filter-panel">
+        <div class="filter-item">
+          <label for="qyteti">Qyteti:</label>
+          <select id="qyteti">
+  <option value="te-gjitha">Të gjitha</option>
+  <option value="Prishtinë">Prishtinë</option>
+  <option value="Ferizaj">Ferizaj</option>
+  <option value="Prizren">Prizren</option>
+  <option value="Pejë">Pejë</option>
+  <option value="Gjilan">Gjilan</option>
+  <option value="Lipjan">Lipjan</option>
+  <option value="Mitrovicë">Mitrovicë</option>
+  <option value="Rugovë">Rugovë</option>
+  <option value="Brezovicë">Brezovicë</option>
+  <option value="Suharekë">Suharekë</option>
+  <option value="Rahovec">Rahovec</option>
+  <option value="Kaçanik">Kaçanik</option>
+  <option value="Istog">Istog</option>
+  <option value="Fushë Kosovë">Fushë Kosovë</option>
+  <option value="Deçan">Deçan</option>
+  <option value="Drenas">Drenas</option>
+  <option value="Vushtrri">Vushtrri</option>
+  <option value="Podujevë">Podujevë</option>
+  <option value="Klinë">Klinë</option>
+</select>
+        </div>
+
+        <div class="filter-item">
+          <label for="kategoria">Kategoria:</label>
+          <select id="kategoria">
+            <option value="te-gjitha">Të gjitha</option>
+            <option value="qytet">Qytete</option>
+            <option value="malore">Resorte Malore</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="roulette-grid">
+        <div class="wheel-side">
+          <div class="wheel-pointer"></div>
+          <div class="wheel-frame">
+            <div id="wheel-rotator" class="wheel-rotator">
+              <svg id="wheel-svg" viewBox="0 0 100 100" width="100%" height="100%"></svg>
+            </div>
+            <div class="wheel-center">◎</div>
+          </div>
+          <button id="btn-rrotullo" class="spin-btn" type="button">↻ Rrotullo Ruletën Tani</button>
+        </div>
+
+        <article class="winner-card">
+          <div class="winner-top">
+            <span class="winner-badge">VENDI I ZGJEDHUR SURPRIZË!</span>
+            <span id="res-cmimi" class="winner-price">8 - 20 €</span>
+          </div>
+
+          <div class="winner-img-wrap">
+            <img id="res-img" src="images/the-village-2-1.jpg" alt="Foto e vendit" />
+          </div>
+
+          <h2 id="res-emri">The Village</h2>
+          <p id="res-qyteti" class="winner-location">Ferizaj • Qendër Moderne</p>
+          <p id="res-pershkrimi" class="winner-desc">
+            Qendër moderne për kafe, ushqim dhe argëtim në Ferizaj.
+          </p>
+
+          <div class="winner-actions">
+            <a id="res-maps" href="https://maps.google.com/?q=Ferizaj" target="_blank" class="btn-lime-sm">Google Maps</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="gps-box">
+        <div class="gps-header">
+          <div>
+            <h2>GPS "Near Me"</h2>
+            <p class="gps-sub">Gjej vendet më të afërta në kilometra nga lokacioni yt.</p>
+          </div>
+          <button id="btn-gps" class="btn-gps" type="button">Gjej afër meje</button>
+        </div>
+
+        <p id="gps-msg" class="gps-msg"></p>
+
+        <table class="tabela-gps">
+          <thead>
+            <tr>
+              <th>Vendi</th>
+              <th>Qyteti</th>
+              <th>Distanca</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-trupi"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>© <span id="viti">2026</span> SPOTLY — Zbulo vendet më të mira në Kosovë.</p>
+      </div>
+    </footer>
+
+    <script src="ruleta.js"></script>
+  </body>
+</html>
